@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KHIS Admin - Suspended Students</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0056b3, #ffffff);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .sidebar {
+      background-color: #102336;
+      min-height: 100vh;
+      color: white;
+      padding-top: 1rem;
+      transition: width 0.3s ease-in-out;
+    }
+    .sidebar h3 {
+      font-weight: 600;
+      color: #fff;
+      transition: opacity 0.3s ease;
+    }
+    .sidebar .nav-link {
+      color: #cfd8dc;
+      margin: 6px 0;
+      font-size: 0.95rem;
+      transition: 0.3s;
+      padding: 10px 15px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: #0055a5;
+      color: #fff;
+      border-radius: 5px;
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      min-width: 20px;
+      text-align: center;
+    }
+    .sidebar .dropdown-menu {
+      background-color: #0c1a27;
+      border: none;
+      padding-left: 15px;
+      margin-top: 5px;
+      border-radius: 5px;
+    }
+    .sidebar .dropdown-menu .dropdown-item {
+      color: #cfd8dc;
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      transition: background 0.2s;
+    }
+    .sidebar .dropdown-menu .dropdown-item:hover {
+      background-color: #0055a5;
+      color: #fff;
+    }
+    .sidebar.collapsed {
+      width: 70px;
+      position: fixed;
+      z-index: 1000;
+      height: 100vh;
+    }
+    .sidebar.collapsed h3,
+    .sidebar.collapsed .nav-link span {
+      display: none;
+    }
+    .sidebar.collapsed .nav-link {
+      justify-content: center;
+    }
+    .sidebar.collapsed .nav-link i {
+      margin: 0;
+    }
+    .toggle-btn {
+      cursor: pointer;
+      font-size: 1.2rem;
+      margin-right: 15px;
+    }
+    .topbar {
+      background: #f8f9fa;
+      border-bottom: 1px solid #ddd;
+    }
+    .table-responsive {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .table thead {
+      background-color: #0d6efd;
+      color: white;
+    }
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge-suspended {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+    .badge-expelled {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .badge-reinstated {
+      background-color: #d1e7dd;
+      color: #0f5132;
+    }
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #0d6efd;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .action-dropdown {
+      min-width: 180px;
+    }
+    .gender-male {
+      color: #0d6efd;
+      font-weight: bold;
+    }
+    .gender-female {
+      color: #c2185b;
+      font-weight: bold;
+    }
+    .level-header {
+      font-weight: bold;
+      margin-top: 15px;
+      margin-bottom: 8px;
+      color: #495057;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 5px;
+    }
+    .content {
+      transition: margin-left 0.3s ease;
+    }
+    .content.shifted {
+      margin-left: 70px;
+    }
+    .student-count {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-left: 5px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+    }
+    .btn-reinstate {
+      background-color: #198754;
+      border-color: #198754;
+      color: #fff;
+    }
+    .btn-reinstate:hover {
+      background-color: #157347;
+      border-color: #146c43;
+      color: #fff;
+    }
+    .btn-extend {
+      background-color: #fd7e14;
+      border-color: #fd7e14;
+      color: #fff;
+    }
+    .btn-extend:hover {
+      background-color: #dc3545;
+      border-color: #dc3545;
+      color: #fff;
+    }
+    .filter-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .stats-card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+      height: 100%;
+    }
+    .stats-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0d6efd;
+    }
+    .stats-label {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    .reason-badge {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+    .badge-academic {
+      background-color: #e9ecef;
+      color: #495057;
+    }
+    .badge-behavior {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+    .badge-disciplinary {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .badge-other {
+      background-color: #cce7ff;
+      color: #004085;
+    }
+    .days-remaining {
+      font-weight: bold;
+    }
+    .text-warning {
+      color: #fd7e14 !important;
+    }
+    .text-danger {
+      color: #dc3545 !important;
+    }
+    .text-success {
+      color: #198754 !important;
+    }
+    .search-box {
+      position: relative;
+    }
+    .search-box .form-control {
+      padding-left: 40px;
+    }
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+        <div class="text-center mb-4">
+          <h3 class="mt-3">KHIS Admin</h3>
+        </div>
+        <ul class="nav flex-column px-2">
+          <li class="nav-item">
+            <a href="./dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./admissions.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Admissions</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle active"
+              data-bs-toggle="collapse"
+              href="#studentsMenu"
+            >
+              <i class="fa-solid fa-users"></i> <span>Manage Students</span>
+            </a>
+            <div class="collapse show" id="studentsMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./astudent.html"
+                    >Active Students</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item active" href="./suspended.html"
+                    >Suspended Students</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terminateds.html"
+                    >Terminated Students</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Manage Teachers -->
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="collapse"
+              href="#teachersMenu"
+            >
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span>Manage Teachers</span>
+            </a>
+            <div class="collapse" id="teachersMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./pteach.html"
+                    >Pending Teachers</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./activeteach.html"
+                    >Active Teachers</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./susteat.html">On Leave</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terminated.html"
+                    >Terminated</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Academic Setup -->
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="collapse"
+              href="#academicMenu"
+            >
+              <i class="fa-solid fa-book-open"></i>
+              <span>Academic Setup</span>
+            </a>
+            <div class="collapse" id="academicMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./sessions.html"
+                    >Academic Sessions</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terms.html">Terms</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./classes.html">Classes</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./subjects.html">Subjects</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="./events.html" class="nav-link">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Add Events</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./grades.html" class="nav-link">
+              <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+            </a>
+          </li>
+          <li class="nav-item mt-3">
+            <a href="./logout.php" class="nav-link text-danger">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-10 content">
+        <!-- Topbar -->
+        <div
+          class="topbar p-4 d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center">
+            <span class="toggle-btn" id="toggleSidebar"
+              ><i class="fa-solid fa-bars"></i
+            ></span>
+            <h4 class="mb-0 ms-3">
+              <i class="fa-solid fa-user-slash text-warning"></i> Suspended Students
+            </h4>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <i class="fa-regular fa-bell"></i>
+            <span class="me-3">Welcome, <strong>Admin</strong></span>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="container mt-4">
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <div class="stats-card">
+                <div class="stats-number" id="totalSuspended">24</div>
+                <div class="stats-label">Total Suspended</div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="stats-card">
+                <div class="stats-number text-warning" id="activeSuspensions">18</div>
+                <div class="stats-label">Active Suspensions</div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="stats-card">
+                <div class="stats-number text-danger" id="expiringSoon">5</div>
+                <div class="stats-label">Expiring This Week</div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="stats-card">
+                <div class="stats-number text-success" id="reinstated">6</div>
+                <div class="stats-label">Recently Reinstated</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="container mt-4">
+          <div class="filter-card">
+            <div class="row">
+              <div class="col-md-8">
+                <div class="search-box">
+                  <i class="fa-solid fa-search"></i>
+                  <input type="text" class="form-control" id="searchInput" placeholder="Search by name, registration number, class, or reason...">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex gap-2">
+                  <select class="form-select" id="classFilter">
+                    <option value="">All Classes</option>
+                    <optgroup label="Nursery">
+                      <option value="nur1A">Nur1A</option>
+                      <option value="nur1B">Nur1B</option>
+                      <option value="nur2A">Nur2A</option>
+                      <option value="nur2B">Nur2B</option>
+                      <option value="kgA">KgA</option>
+                      <option value="kgB">KgB</option>
+                    </optgroup>
+                    <optgroup label="Primary">
+                      <option value="pry1A">Pry1A</option>
+                      <option value="pry1B">Pry1B</option>
+                      <option value="pry2A">Pry2A</option>
+                      <option value="pry2B">Pry2B</option>
+                      <option value="pry3A">Pry3A</option>
+                      <option value="pry3B">Pry3B</option>
+                      <option value="pry4A">Pry4A</option>
+                      <option value="pry4B">Pry4B</option>
+                      <option value="pry5A">Pry5A</option>
+                      <option value="pry5B">Pry5B</option>
+                      <option value="pry6A">Pry6A</option>
+                      <option value="pry6B">Pry6B</option>
+                    </optgroup>
+                    <optgroup label="Secondary">
+                      <option value="jss1A">JSS1A</option>
+                      <option value="jss1B">JSS1B</option>
+                      <option value="jss2A">JSS2A</option>
+                      <option value="jss2B">JSS2B</option>
+                      <option value="jss3A">JSS3A</option>
+                      <option value="jss3B">JSS3B</option>
+                      <option value="sss1A">SSS1A</option>
+                      <option value="sss1B">SSS1B</option>
+                      <option value="sss2A">SSS2A</option>
+                      <option value="sss2B">SSS2B</option>
+                      <option value="sss3A">SSS3A</option>
+                      <option value="sss3B">SSS3B</option>
+                    </optgroup>
+                  </select>
+                  <select class="form-select" id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="active">Active Suspensions</option>
+                    <option value="expired">Completed Suspensions</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Students Table -->
+        <div class="container mt-4">
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Registration No</th>
+                  <th>Class</th>
+                  <th>Reason for Suspension</th>
+                  <th>Suspension Length</th>
+                  <th>Date Suspended</th>
+                  <th>Return Date</th>
+                  <th>Days Remaining</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="suspendedStudentsTable">
+                <!-- Data will be populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Suspended students pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sample data for suspended students
+    const suspendedStudents = [
+      {
+        id: 1,
+        name: "Adeola Ahmed",
+        registrationNo: "KHIS/NUR/2023/001",
+        class: "Nur1A",
+        reason: "Fighting with other students",
+        reasonType: "behavior",
+        suspensionLength: "2 weeks",
+        daysSuspended: 14,
+        dateSuspended: "2023-10-15",
+        returnDate: "2023-10-29",
+        status: "active",
+        gender: "male",
+        email: "adeola@example.com"
+      },
+      {
+        id: 2,
+        name: "Bimpe Johnson",
+        registrationNo: "KHIS/NUR/2023/002",
+        class: "Nur1A",
+        reason: "Repeated late coming",
+        reasonType: "disciplinary",
+        suspensionLength: "1 week",
+        daysSuspended: 7,
+        dateSuspended: "2023-10-20",
+        returnDate: "2023-10-27",
+        status: "active",
+        gender: "female",
+        email: "bimpe@example.com"
+      },
+      {
+        id: 3,
+        name: "Chinedu Okoro",
+        registrationNo: "KHIS/NUR/2023/003",
+        class: "Nur1B",
+        reason: "Academic dishonesty",
+        reasonType: "academic",
+        suspensionLength: "3 weeks",
+        daysSuspended: 21,
+        dateSuspended: "2023-10-05",
+        returnDate: "2023-10-26",
+        status: "active",
+        gender: "male",
+        email: "chinedu@example.com"
+      },
+      {
+        id: 4,
+        name: "David Okafor",
+        registrationNo: "KHIS/PRI/2023/015",
+        class: "Pry4A",
+        reason: "Vandalism of school property",
+        reasonType: "disciplinary",
+        suspensionLength: "4 weeks",
+        daysSuspended: 28,
+        dateSuspended: "2023-09-30",
+        returnDate: "2023-10-28",
+        status: "active",
+        gender: "male",
+        email: "david@example.com"
+      },
+      {
+        id: 5,
+        name: "Ebelechukwu Nwosu",
+        registrationNo: "KHIS/JSS/2023/042",
+        class: "JSS2B",
+        reason: "Bullying other students",
+        reasonType: "behavior",
+        suspensionLength: "2 weeks",
+        daysSuspended: 14,
+        dateSuspended: "2023-10-18",
+        returnDate: "2023-11-01",
+        status: "active",
+        gender: "female",
+        email: "ebele@example.com"
+      },
+      {
+        id: 6,
+        name: "Femi Adeyemi",
+        registrationNo: "KHIS/SSS/2023/108",
+        class: "SSS3A",
+        reason: "Examination malpractice",
+        reasonType: "academic",
+        suspensionLength: "6 weeks",
+        daysSuspended: 42,
+        dateSuspended: "2023-09-15",
+        returnDate: "2023-10-27",
+        status: "active",
+        gender: "male",
+        email: "femi@example.com"
+      },
+      {
+        id: 7,
+        name: "Grace Ojo",
+        registrationNo: "KHIS/PRI/2023/078",
+        class: "Pry5B",
+        reason: "Disrespect to teachers",
+        reasonType: "behavior",
+        suspensionLength: "1 week",
+        daysSuspended: 7,
+        dateSuspended: "2023-10-22",
+        returnDate: "2023-10-29",
+        status: "active",
+        gender: "female",
+        email: "grace@example.com"
+      },
+      {
+        id: 8,
+        name: "Hassan Mohammed",
+        registrationNo: "KHIS/JSS/2023/056",
+        class: "JSS1A",
+        reason: "Possession of prohibited items",
+        reasonType: "disciplinary",
+        suspensionLength: "3 weeks",
+        daysSuspended: 21,
+        dateSuspended: "2023-10-10",
+        returnDate: "2023-10-31",
+        status: "active",
+        gender: "male",
+        email: "hassan@example.com"
+      },
+      {
+        id: 9,
+        name: "Ifeoma Eze",
+        registrationNo: "KHIS/SSS/2023/121",
+        class: "SSS2A",
+        reason: "Truancy",
+        reasonType: "disciplinary",
+        suspensionLength: "2 weeks",
+        daysSuspended: 14,
+        dateSuspended: "2023-10-12",
+        returnDate: "2023-10-26",
+        status: "active",
+        gender: "female",
+        email: "ifeoma@example.com"
+      },
+      {
+        id: 10,
+        name: "Johnbull Okafor",
+        registrationNo: "KHIS/PRI/2023/032",
+        class: "Pry3A",
+        reason: "Fighting in class",
+        reasonType: "behavior",
+        suspensionLength: "1 week",
+        daysSuspended: 7,
+        dateSuspended: "2023-10-23",
+        returnDate: "2023-10-30",
+        status: "active",
+        gender: "male",
+        email: "johnbull@example.com"
+      }
+    ];
+
+    // Sidebar toggle
+    document.getElementById("toggleSidebar").addEventListener("click", function () {
+      const sidebar = document.getElementById("sidebar");
+      const content = document.querySelector(".content");
+      
+      sidebar.classList.toggle("collapsed");
+      content.classList.toggle("shifted");
+    });
+
+    // Function to calculate days remaining
+    function calculateDaysRemaining(returnDate) {
+      const today = new Date();
+      const returnDateObj = new Date(returnDate);
+      const diffTime = returnDateObj - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return diffDays;
+    }
+
+    // Function to get reason badge class
+    function getReasonBadgeClass(reasonType) {
+      switch(reasonType) {
+        case "academic": return "badge-academic";
+        case "behavior": return "badge-behavior";
+        case "disciplinary": return "badge-disciplinary";
+        default: return "badge-other";
+      }
+    }
+
+    // Function to render suspended students table
+    function renderSuspendedStudents(students) {
+      const tableBody = document.getElementById("suspendedStudentsTable");
+      tableBody.innerHTML = "";
+      
+      if (students.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="9" class="text-center">No suspended students found</td></tr>`;
+        return;
+      }
+      
+      students.forEach(student => {
+        const daysRemaining = calculateDaysRemaining(student.returnDate);
+        let daysRemainingClass = "text-success";
+        if (daysRemaining <= 3) daysRemainingClass = "text-danger";
+        else if (daysRemaining <= 7) daysRemainingClass = "text-warning";
+        
+        const avatarStyle = student.gender === "male" ? "" : 'style="background-color: #c2185b;"';
+        const reasonBadgeClass = getReasonBadgeClass(student.reasonType);
+        
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="student-avatar" ${avatarStyle}>${student.name.split(' ').map(n => n[0]).join('')}</div>
+              <div>
+                <strong>${student.name}</strong>
+                <div class="text-muted small">${student.email}</div>
+              </div>
+            </div>
+          </td>
+          <td>${student.registrationNo}</td>
+          <td>${student.class}</td>
+          <td>
+            <span class="reason-badge ${reasonBadgeClass}">${student.reason}</span>
+          </td>
+          <td>${student.suspensionLength}</td>
+          <td>${formatDate(student.dateSuspended)}</td>
+          <td>${formatDate(student.returnDate)}</td>
+          <td class="days-remaining ${daysRemainingClass}">${daysRemaining} days</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn btn-sm btn-reinstate" data-student-id="${student.id}">
+                <i class="fa-solid fa-user-check"></i> Reinstate
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fa-solid fa-file-lines"></i> Details
+              </button>
+            </div>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+      
+      // Add event listeners to reinstate buttons
+      document.querySelectorAll('.btn-reinstate').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const studentId = this.getAttribute('data-student-id');
+          reinstateStudent(studentId);
+        });
+      });
+    }
+
+    // Function to format date
+    function formatDate(dateString) {
+      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+      return new Date(dateString).toLocaleDateString(undefined, options);
+    }
+
+    // Function to reinstate a student
+    function reinstateStudent(studentId) {
+      const student = suspendedStudents.find(s => s.id == studentId);
+      if (student && confirm(`Are you sure you want to reinstate ${student.name}?`)) {
+        alert(`${student.name} has been reinstated successfully.`);
+        // In a real application, you would update the database here
+      }
+    }
+
+    // Function to filter students based on search and filters
+    function filterStudents() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      const classFilter = document.getElementById('classFilter').value;
+      const statusFilter = document.getElementById('statusFilter').value;
+      
+      let filteredStudents = suspendedStudents;
+      
+      // Apply search filter
+      if (searchText) {
+        filteredStudents = filteredStudents.filter(student => 
+          student.name.toLowerCase().includes(searchText) ||
+          student.registrationNo.toLowerCase().includes(searchText) ||
+          student.class.toLowerCase().includes(searchText) ||
+          student.reason.toLowerCase().includes(searchText)
+        );
+      }
+      
+      // Apply class filter
+      if (classFilter) {
+        filteredStudents = filteredStudents.filter(student => student.class === classFilter);
+      }
+      
+      // Apply status filter
+      if (statusFilter === "active") {
+        filteredStudents = filteredStudents.filter(student => student.status === "active");
+      } else if (statusFilter === "expired") {
+        // For demo purposes, we'll consider some students as expired
+        filteredStudents = filteredStudents.filter(student => student.status === "expired");
+      }
+      
+      renderSuspendedStudents(filteredStudents);
+      
+      // Update stats
+      document.getElementById('totalSuspended').textContent = suspendedStudents.length;
+      document.getElementById('activeSuspensions').textContent = suspendedStudents.filter(s => s.status === "active").length;
+      document.getElementById('expiringSoon').textContent = suspendedStudents.filter(s => {
+        const daysRemaining = calculateDaysRemaining(s.returnDate);
+        return daysRemaining <= 7 && daysRemaining > 0;
+      }).length;
+    }
+
+    // Initialize the page
+    document.addEventListener("DOMContentLoaded", function() {
+      // Render initial student data
+      renderSuspendedStudents(suspendedStudents);
+      
+      // Set up event listeners for filters
+      document.getElementById('searchInput').addEventListener('input', filterStudents);
+      document.getElementById('classFilter').addEventListener('change', filterStudents);
+      document.getElementById('statusFilter').addEventListener('change', filterStudents);
+      
+      // Update stats
+      document.getElementById('totalSuspended').textContent = suspendedStudents.length;
+      document.getElementById('activeSuspensions').textContent = suspendedStudents.filter(s => s.status === "active").length;
+      document.getElementById('expiringSoon').textContent = suspendedStudents.filter(s => {
+        const daysRemaining = calculateDaysRemaining(s.returnDate);
+        return daysRemaining <= 7 && daysRemaining > 0;
+      }).length;
+      document.getElementById('reinstated').textContent = "6"; // Hardcoded for demo
+    });
+  </script>
+</body>
+</html>

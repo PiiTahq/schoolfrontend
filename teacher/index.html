@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KHIS Teacher Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body {
+        background: linear-gradient(135deg, #0056b3, #ffffff);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .sidebar {
+        background-color: #102336;
+        min-height: 100vh;
+        color: white;
+        padding-top: 1rem;
+        transition: width 0.3s ease-in-out;
+      }
+      .sidebar h3 {
+        font-weight: 600;
+        color: #fff;
+        transition: opacity 0.3s ease;
+      }
+      .sidebar .nav-link {
+        color: #cfd8dc;
+        margin: 6px 0;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        padding: 10px 15px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: #0055a5;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .sidebar .nav-link i {
+        margin-right: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .sidebar.collapsed h3,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+      }
+      .sidebar.collapsed .nav-link i {
+        margin: 0;
+      }
+      .toggle-btn {
+        cursor: pointer;
+        font-size: 1.2rem;
+        margin-right: 15px;
+      }
+      .topbar {
+        background: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+      }
+
+      /* Cards */
+      .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease;
+        cursor: pointer;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      
+      /* Course cards */
+      .course-card {
+        height: 100%;
+      }
+      .course-progress {
+        height: 8px;
+      }
+      
+      /* Grade table */
+      .grade-table th {
+        background-color: #f8f9fa;
+      }
+      .grade-table tr:hover {
+        background-color: #f1f7ff;
+      }
+      
+      /* Profile section */
+      .profile-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 4px solid #fff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      
+      /* Level badges */
+      .badge-nursery {
+        background-color: #FF6B6B;
+      }
+      .badge-primary {
+        background-color: #4ECDC4;
+      }
+      .badge-secondary {
+        background-color: #FFD166;
+        color: #000;
+      }
+      
+      /* Subject icons */
+      .subject-icon {
+        font-size: 1.5rem;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+          <div class="text-center mb-4">
+            <h3 class="mt-3">KHIS Teacher</h3>
+          </div>
+          <ul class="nav flex-column px-2">
+            <li class="nav-item">
+              <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#my-courses" class="nav-link">
+                <i class="fa-solid fa-book"></i> <span>My Courses</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#grades" class="nav-link">
+                <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#profile" class="nav-link">
+                <i class="fa-solid fa-user"></i> <span>Profile</span>
+              </a>
+            </li>
+            <li class="nav-item mt-3">
+              <a href="./logout.php" class="nav-link text-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-10 content">
+          <!-- Topbar -->
+          <div class="topbar p-4 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <span class="toggle-btn" id="toggleSidebar">
+                <i class="fa-solid fa-bars"></i>
+              </span>
+              <h4 class="mb-0 ms-3">Teacher Dashboard</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="me-3">Welcome, <strong>Ms. Emily Wilson</strong></span>
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  <i class="fa-solid fa-gear"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#profile"><i class="fa-solid fa-user me-2"></i>Profile</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-bell me-2"></i>Notifications</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="./logout.php"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Content -->
+          <div class="container mt-4">
+            <!-- Overview Cards -->
+            <div class="row g-4 mb-4">
+              <div class="col-md-3">
+                <div class="card text-center p-3">
+                  <i class="fa-solid fa-book fa-2x text-primary mb-2"></i>
+                  <h5>My Subjects</h5>
+                  <p class="mb-0">5 Assigned</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-center p-3">
+                  <i class="fa-solid fa-users fa-2x text-success mb-2"></i>
+                  <h5>Students</h5>
+                  <p class="mb-0">98 Total</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-center p-3">
+                  <i class="fa-solid fa-clipboard-check fa-2x text-warning mb-2"></i>
+                  <h5>Assessments</h5>
+                  <p class="mb-0">8 To Evaluate</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-center p-3">
+                  <i class="fa-solid fa-calendar-day fa-2x text-info mb-2"></i>
+                  <h5>Upcoming</h5>
+                  <p class="mb-0">4 Events</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- My Subjects Section -->
+            <div class="card p-4 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0"><i class="fa-solid fa-book me-2"></i>My Subjects</h4>
+                <button class="btn btn-sm btn-outline-primary">View All</button>
+              </div>
+              <div class="row g-4">
+                <!-- Nursery Subject -->
+                <div class="col-md-4">
+                  <div class="card course-card p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div>
+                        <h5><i class="fa-solid fa-puzzle-piece subject-icon text-info"></i>Shapes & Colors</h5>
+                        <p class="text-muted mb-2">Nursery - Section A</p>
+                      </div>
+                      <span class="badge badge-nursery">Nursery</span>
+                    </div>
+                    <p class="mb-3">Introduction to basic shapes and color recognition</p>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="text-muted">Progress</span>
+                      <span>85%</span>
+                    </div>
+                    <div class="progress course-progress mb-3">
+                      <div class="progress-bar bg-info" role="progressbar" style="width: 85%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span><i class="fa-solid fa-users me-1"></i> 18 Students</span>
+                      <span><i class="fa-solid fa-star me-1"></i> 3 Activities</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Primary Subject -->
+                <div class="col-md-4">
+                  <div class="card course-card p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div>
+                        <h5><i class="fa-solid fa-calculator subject-icon text-success"></i>Basic Mathematics</h5>
+                        <p class="text-muted mb-2">Grade 3 - Section B</p>
+                      </div>
+                      <span class="badge badge-primary">Primary</span>
+                    </div>
+                    <p class="mb-3">Introduction to multiplication and division</p>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="text-muted">Progress</span>
+                      <span>70%</span>
+                    </div>
+                    <div class="progress course-progress mb-3">
+                      <div class="progress-bar bg-success" role="progressbar" style="width: 70%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span><i class="fa-solid fa-users me-1"></i> 22 Students</span>
+                      <span><i class="fa-solid fa-star me-1"></i> 5 Activities</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Secondary Subject -->
+                <div class="col-md-4">
+                  <div class="card course-card p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div>
+                        <h5><i class="fa-solid fa-flask subject-icon text-warning"></i>General Science</h5>
+                        <p class="text-muted mb-2">Grade 8 - Section C</p>
+                      </div>
+                      <span class="badge badge-secondary">Secondary</span>
+                    </div>
+                    <p class="mb-3">Basic principles of physics and chemistry</p>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="text-muted">Progress</span>
+                      <span>60%</span>
+                    </div>
+                    <div class="progress course-progress mb-3">
+                      <div class="progress-bar bg-warning" role="progressbar" style="width: 60%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span><i class="fa-solid fa-users me-1"></i> 26 Students</span>
+                      <span><i class="fa-solid fa-star me-1"></i> 4 Activities</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Progress Section -->
+            <div class="card p-4 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0"><i class="fa-solid fa-user-graduate me-2"></i>Student Progress</h4>
+                <div>
+                  <select class="form-select form-select-sm">
+                    <option>All Subjects</option>
+                    <option>Shapes & Colors</option>
+                    <option>Basic Mathematics</option>
+                    <option>General Science</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover grade-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Level</th>
+                      <th>Subject</th>
+                      <th>Progress</th>
+                      <th>Last Activity</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Emma Thompson</td>
+                      <td><span class="badge badge-nursery">Nursery</span></td>
+                      <td>Shapes & Colors</td>
+                      <td>
+                        <div class="progress" style="height: 8px;">
+                          <div class="progress-bar bg-info" style="width: 90%"></div>
+                        </div>
+                        <small>90%</small>
+                      </td>
+                      <td>Mar 15, 2023</td>
+                      <td><span class="badge bg-success">Excellent</span></td>
+                    </tr>
+                    <tr>
+                      <td>James Wilson</td>
+                      <td><span class="badge badge-primary">Primary</span></td>
+                      <td>Basic Mathematics</td>
+                      <td>
+                        <div class="progress" style="height: 8px;">
+                          <div class="progress-bar bg-success" style="width: 75%"></div>
+                        </div>
+                        <small>75%</small>
+                      </td>
+                      <td>Mar 14, 2023</td>
+                      <td><span class="badge bg-primary">Good</span></td>
+                    </tr>
+                    <tr>
+                      <td>Sophia Martinez</td>
+                      <td><span class="badge badge-secondary">Secondary</span></td>
+                      <td>General Science</td>
+                      <td>
+                        <div class="progress" style="height: 8px;">
+                          <div class="progress-bar bg-warning" style="width: 65%"></div>
+                        </div>
+                        <small>65%</small>
+                      </td>
+                      <td>Mar 12, 2023</td>
+                      <td><span class="badge bg-warning">Needs Help</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Upcoming Events Section -->
+            <div class="card p-4">
+              <h4 class="mb-3"><i class="fa-solid fa-calendar-day me-2"></i>Upcoming Events</h4>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-0">Nursery Art Exhibition</h6>
+                    <small class="text-muted">March 22, 2023 - 10:00 AM</small>
+                  </div>
+                  <span class="badge badge-nursery">Nursery</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-0">Primary Science Fair</h6>
+                    <small class="text-muted">March 25, 2023 - 1:30 PM</small>
+                  </div>
+                  <span class="badge badge-primary">Primary</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-0">Secondary Parent-Teacher Conference</h6>
+                    <small class="text-muted">March 28, 2023 - 3:00 PM</small>
+                  </div>
+                  <span class="badge badge-secondary">Secondary</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Sidebar toggle
+      document.getElementById("toggleSidebar").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      });
+      
+      // Simple navigation between sections
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          if(this.getAttribute('href').startsWith('#')) {
+            e.preventDefault();
+            document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+            this.classList.add('active');
+            
+            // In a real application, this would load the appropriate content
+            const section = this.getAttribute('href').substring(1);
+            alert(`Would load ${section} section here in a real application`);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

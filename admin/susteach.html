@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Active Teachers - KHIS</title>
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #0056b3, #ffffff);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .sidebar {
+        background-color: #102336;
+        min-height: 100vh;
+        color: white;
+        padding-top: 1rem;
+        transition: width 0.3s ease-in-out;
+      }
+      .sidebar h3 {
+        font-weight: 600;
+        color: #fff;
+        transition: opacity 0.3s ease;
+      }
+      .sidebar .nav-link {
+        color: #cfd8dc;
+        margin: 6px 0;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        padding: 10px 15px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: #0055a5;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .sidebar .nav-link i {
+        margin-right: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+      .sidebar .dropdown-menu {
+        background-color: #0c1a27;
+        border: none;
+        padding-left: 15px;
+        margin-top: 5px;
+        border-radius: 5px;
+      }
+      .sidebar .dropdown-menu .dropdown-item {
+        color: #cfd8dc;
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        transition: background 0.2s;
+      }
+      .sidebar .dropdown-menu .dropdown-item:hover {
+        background-color: #0055a5;
+        color: #fff;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .sidebar.collapsed h3,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+      }
+      .sidebar.collapsed .nav-link i {
+        margin: 0;
+      }
+      .toggle-btn {
+        cursor: pointer;
+        font-size: 1.2rem;
+        margin-right: 15px;
+      }
+      .topbar {
+        background: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+      }
+      .nav-tabs .nav-link {
+        color: #0056b3;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-bottom: none;
+      }
+      .nav-tabs .nav-link.active {
+        color: #fff;
+        background: #0056b3;
+        border-color: #0056b3 #0056b3 #fff;
+      }
+    </style>
+  </head>
+  <body
+    data-bs-spy="scroll"
+    data-bs-target="#DashboardNav"
+    data-bs-offset="100"
+    tabindex="0"
+  >
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+          <div class="text-center mb-4">
+            <h3 class="mt-3">KHIS Admin</h3>
+          </div>
+          <ul class="nav flex-column px-2">
+            <li class="nav-item">
+              <a href="./dashboard.html" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="./admissions.html" class="nav-link">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Admissions</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="collapse"
+                href="#studentsMenu"
+              >
+                <i class="fa-solid fa-users"></i> <span>Manage Students</span>
+              </a>
+              <div class="collapse" id="studentsMenu">
+                <ul class="dropdown-menu show position-static w-100">
+                  <li>
+                    <a class="dropdown-item" href="./mstudent.html"
+                      >Active Students</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./suspended.html"
+                      >Suspended Students</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./terminated.html"
+                      >Terminated Students</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- Manage Teachers -->
+            <li class="nav-item">
+              <a
+                class="nav-link  dropdown-toggle"
+                data-bs-toggle="collapse"
+                href="#teachersMenu"
+              >
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Manage Teachers</span>
+              </a>
+              <div class="collapse" id="teachersMenu">
+                <ul class="dropdown-menu show position-static w-100">
+                  <li>
+                    <a class="dropdown-item" href="./pteach.html"
+                      >Pending Teachers</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./activeteach.html"
+                      >Active Teachers</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./susteach.html">On Leave</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./terminated.html"
+                      >Terminated</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- Academic Setup -->
+            <li class="nav-item">
+              <a
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="collapse"
+                href="#academicMenu"
+              >
+                <i class="fa-solid fa-book-open"></i>
+                <span>Academic Setup</span>
+              </a>
+              <div class="collapse" id="academicMenu">
+                <ul class="dropdown-menu show position-static w-100">
+                  <li>
+                    <a class="dropdown-item" href="./sessions.html"
+                      >Academic Sessions</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./classes.html">Classes</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./subjects.html">Subjects</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="./events.html" class="nav-link">
+                <i class="fa-solid fa-calendar-plus"></i>
+                <span>Add Events</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="./grades.html" class="nav-link">
+                <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+              </a>
+            </li>
+            <li class="nav-item mt-3">
+              <a href="./logout.php" class="nav-link text-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-10 content">
+          <!-- Topbar -->
+          <div
+            class="topbar p-4 d-flex justify-content-between align-items-center"
+          >
+            <div class="d-flex align-items-center">
+              <span class="toggle-btn" id="toggleSidebar"
+                ><i class="fa-solid fa-bars"></i
+              ></span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-regular fa-bell"></i>
+              <span class="me-3">Welcome, <strong>Admin</strong></span>
+            </div>
+          </div>
+
+          <div class="container mt-4">
+            <h3>
+              <i class="fa-solid fa-users text-primary"></i> Manage Teachers
+            </h3>
+            <div class="tab-content">
+              <!-- Suspended Teachers -->
+              <div class="tab-pane fade show active" id="suspended">
+                <div class="card mt-3">
+                  <div class="card-body">
+                    <h5 class="card-title">Suspended Teachers</h5>
+                    <table class="table table-bordered table-striped">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Phone</th>
+                          <th>Reason</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="suspendedTable">
+                        <tr>
+                          <td>Mr. John Doe</td>
+                          <td>john.doe@email.com</td>
+                          <td>0801234567</td>
+                          <td>Punctuality</td>
+                          <td>
+                            <button class="btn btn-sm btn-success approve-btn">
+                              <i class="fa fa-check"></i> Reinstate
+                            </button>
+                            <button class="btn btn-sm btn-danger reject-btn">
+                              <i class="fa fa-times"></i> Terminate
+                            </button>
+                          </td>
+                        </tr>
+                         <tr>
+                          <td>Mrs. Jane Doe</td>
+                          <td>janet.doe@email.com</td>
+                          <td>0801234567</td>
+                          <td>Further Education</td>
+                          <td>
+                            <button class="btn btn-sm btn-success approve-btn">
+                              <i class="fa fa-check"></i> Reinstate
+                            </button>
+                            <button class="btn btn-sm btn-danger reject-btn">
+                              <i class="fa fa-times"></i> Terminate
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assign Modal -->
+          <div class="modal fade" id="assignModal" tabindex="-1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Assign Subjects & Classes</h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <form class="assign-form">
+                    <label>Subject:</label>
+                    <select class="form-select">
+                      <option>Mathematics</option>
+                      <option>English</option>
+                      <option>Science</option>
+                      <option>History</option>
+                    </select>
+                    <label>Classes:</label>
+                    <select class="form-select" multiple>
+                      <option>Grade 1</option>
+                      <option>Grade 2</option>
+                      <option>Grade 3</option>
+                      <option>Grade 4</option>
+                      <option>Grade 5</option>
+                      <option>Grade 6</option>
+                      <option>Grade 7</option>
+                      <option>Grade 8</option>
+                      <option>Grade 9</option>
+                    </select>
+                  </form>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-primary save-assign">
+                    Save Assignment
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Sidebar toggle
+      document
+        .getElementById("toggleSidebar")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("collapsed");
+        });
+
+      // Approve -> Move to Hired
+      document.querySelectorAll(".approve-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (confirm("Approve this teacher?")) {
+            let row = btn.closest("tr");
+            let clone = row.cloneNode(true);
+            clone.querySelector("td:last-child").innerHTML =
+              '<button class="btn btn-sm btn-primary assign-btn"><i class="fa fa-tasks"></i> Assign</button> ' +
+              '<button class="btn btn-sm btn-warning suspend-btn"><i class="fa fa-ban"></i> Suspend</button> ' +
+              '<button class="btn btn-sm btn-danger terminate-btn"><i class="fa fa-user-slash"></i> Terminate</button>';
+            document.getElementById("hiredTable").appendChild(clone);
+            row.remove();
+          }
+        });
+      });
+
+      // Reject
+      document.querySelectorAll(".reject-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (confirm("Reject this teacher?")) {
+            btn.closest("tr").remove();
+          }
+        });
+      });
+
+      // Suspend
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".suspend-btn")) {
+          if (confirm("Suspend this teacher?")) {
+            let row = e.target.closest("tr");
+            let clone = row.cloneNode(true);
+            clone.querySelector("td:nth-child(4)").innerText =
+              "Policy Violation";
+            clone.querySelector("td:last-child").innerHTML =
+              '<button class="btn btn-sm btn-success reinstate-btn"><i class="fa fa-undo"></i> Reinstate</button>';
+            document.getElementById("suspendedTable").appendChild(clone);
+            row.remove();
+          }
+        }
+      });
+
+      // Reinstate
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".reinstate-btn")) {
+          if (confirm("Reinstate this teacher?")) {
+            let row = e.target.closest("tr");
+            let clone = row.cloneNode(true);
+            clone.querySelector("td:nth-child(4)").remove();
+            clone.querySelector("td:last-child").innerHTML =
+              '<button class="btn btn-sm btn-primary assign-btn"><i class="fa fa-tasks"></i> Assign</button> ' +
+              '<button class="btn btn-sm btn-warning suspend-btn"><i class="fa fa-ban"></i> Suspend</button> ' +
+              '<button class="btn btn-sm btn-danger terminate-btn"><i class="fa fa-user-slash"></i> Terminate</button>';
+            document.getElementById("hiredTable").appendChild(clone);
+            row.remove();
+          }
+        }
+      });
+
+      // Terminate
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".terminate-btn")) {
+          if (confirm("Terminate this teacher?")) {
+            let row = e.target.closest("tr");
+            let clone = row.cloneNode(true);
+            clone.querySelector("td:nth-child(4)").innerText =
+              "Contract Terminated";
+            clone.querySelector("td:last-child").remove();
+            document.getElementById("terminatedTable").appendChild(clone);
+            row.remove();
+          }
+        }
+      });
+
+      // Assign Modal
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".assign-btn")) {
+          let assignModal = new bootstrap.Modal(
+            document.getElementById("assignModal")
+          );
+          assignModal.show();
+        }
+      });
+
+      // Save assignment
+      document.querySelector(".save-assign").addEventListener("click", () => {
+        alert("Assignment saved!");
+        bootstrap.Modal.getInstance(
+          document.getElementById("assignModal")
+        ).hide();
+      });
+    </script>
+  </body>
+</html>
+Active

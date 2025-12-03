@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KHIS Teacher - Results Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body {
+        background: linear-gradient(135deg, #0056b3, #ffffff);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .sidebar {
+        background-color: #102336;
+        min-height: 100vh;
+        color: white;
+        padding-top: 1rem;
+        transition: width 0.3s ease-in-out;
+      }
+      .sidebar h3 {
+        font-weight: 600;
+        color: #fff;
+        transition: opacity 0.3s ease;
+      }
+      .sidebar .nav-link {
+        color: #cfd8dc;
+        margin: 6px 0;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        padding: 10px 15px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: #0055a5;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .sidebar .nav-link i {
+        margin-right: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .sidebar.collapsed h3,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+      }
+      .sidebar.collapsed .nav-link i {
+        margin: 0;
+      }
+      .toggle-btn {
+        cursor: pointer;
+        font-size: 1.2rem;
+        margin-right: 15px;
+      }
+      .topbar {
+        background: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+      }
+
+      /* Cards */
+      .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      
+      /* Level badges */
+      .badge-nursery {
+        background-color: #FF6B6B;
+      }
+      .badge-primary {
+        background-color: #4ECDC4;
+      }
+      .badge-secondary {
+        background-color: #FFD166;
+        color: #000;
+      }
+      
+      /* Results specific styles */
+      .results-table th {
+        background-color: #f8f9fa;
+        position: sticky;
+        top: 0;
+      }
+      .results-table tr:hover {
+        background-color: #f1f7ff;
+      }
+      .grade-A { background-color: #d4edda; }
+      .grade-B { background-color: #c3e6cb; }
+      .grade-C { background-color: #fff3cd; }
+      .grade-D { background-color: #ffeaa7; }
+      .grade-F { background-color: #f8d7da; }
+      .input-score {
+        width: 70px;
+        text-align: center;
+      }
+      .student-photo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .action-buttons {
+        white-space: nowrap;
+      }
+      .tab-pane {
+        padding: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+          <div class="text-center mb-4">
+            <h3 class="mt-3">KHIS Teacher</h3>
+          </div>
+          <ul class="nav flex-column px-2">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="course-management.html" class="nav-link">
+                <i class="fa-solid fa-book"></i> <span>My Courses</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="results-management.html" class="nav-link active">
+                <i class="fa-solid fa-file-alt"></i> <span>Results</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">
+                <i class="fa-solid fa-user"></i> <span>Profile</span>
+              </a>
+            </li>
+            <li class="nav-item mt-3">
+              <a href="./logout.php" class="nav-link text-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-10 content">
+          <!-- Topbar -->
+          <div class="topbar p-4 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <span class="toggle-btn" id="toggleSidebar">
+                <i class="fa-solid fa-bars"></i>
+              </span>
+              <h4 class="mb-0 ms-3">Results Management</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="me-3">Welcome, <strong>Ms. Emily Wilson</strong></span>
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  <i class="fa-solid fa-gear"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-user me-2"></i>Profile</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-bell me-2"></i>Notifications</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="./logout.php"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Management Content -->
+          <div class="container mt-4">
+            <!-- Course Selection Card -->
+            <div class="card p-4 mb-4">
+              <h5 class="mb-3"><i class="fa-solid fa-filter me-2"></i>Select Course & Term</h5>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="courseSelect" class="form-label">Course</label>
+                  <select class="form-select" id="courseSelect">
+                    <option value="">-- Select Course --</option>
+                    <option value="1">Shapes & Colors (Nursery - Section A)</option>
+                    <option value="2">Basic Mathematics (Grade 3 - Section B)</option>
+                    <option value="3">General Science (Grade 8 - Section C)</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label for="termSelect" class="form-label">Term</label>
+                  <select class="form-select" id="termSelect">
+                    <option value="1">First Term</option>
+                    <option value="2">Second Term</option>
+                    <option value="3">Third Term</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label for="sessionSelect" class="form-label">Session</label>
+                  <select class="form-select" id="sessionSelect">
+                    <option value="2022-2023">2022/2023</option>
+                    <option value="2023-2024">2023/2024</option>
+                  </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                  <button class="btn btn-primary w-100" id="loadResultsBtn">Load Students</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results Entry Section (initially hidden) -->
+            <div class="card p-4 mb-4" id="resultsSection" style="display: none;">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 id="resultsTitle">Student Results</h4>
+                <div>
+                  <button class="btn btn-sm btn-outline-success me-2" id="saveResultsBtn">
+                    <i class="fa-solid fa-save me-1"></i>Save All
+                  </button>
+                  <button class="btn btn-sm btn-outline-primary" id="exportResultsBtn">
+                    <i class="fa-solid fa-download me-1"></i>Export
+                  </button>
+                </div>
+              </div>
+
+              <!-- Results Tabs -->
+              <ul class="nav nav-tabs" id="resultsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="entry-tab" data-bs-toggle="tab" data-bs-target="#entry" type="button" role="tab">Results Entry</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="view-tab" data-bs-toggle="tab" data-bs-target="#view" type="button" role="tab">View Results</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="analysis-tab" data-bs-toggle="tab" data-bs-target="#analysis" type="button" role="tab">Results Analysis</button>
+                </li>
+              </ul>
+              
+              <div class="tab-content p-3 border-start border-end border-bottom" id="resultsTabContent">
+                <!-- Results Entry Tab -->
+                <div class="tab-pane fade show active" id="entry" role="tabpanel">
+                  <div class="alert alert-info d-flex align-items-center">
+                    <i class="fa-solid fa-info-circle me-2"></i>
+                    <div>Enter Continuous Assessment (CA) and Exam scores. The total will be calculated automatically.</div>
+                  </div>
+                  
+                  <div class="table-responsive">
+                    <table class="table table-bordered results-table" id="resultsTable">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Student</th>
+                          <th>CA Score<br><small>(Max: 30)</small></th>
+                          <th>Exam Score<br><small>(Max: 70)</small></th>
+                          <th>Total<br><small>(Max: 100)</small></th>
+                          <th>Grade</th>
+                          <th>Remarks</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="resultsTableBody">
+                        <!-- Results will be populated here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                
+                <!-- View Results Tab -->
+                <div class="tab-pane fade" id="view" role="tabpanel">
+                  <div class="row mb-4">
+                    <div class="col-md-6">
+                      <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search students..." id="studentSearch">
+                        <button class="btn btn-outline-secondary" type="button">
+                          <i class="fa-solid fa-search"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <select class="form-select" id="gradeFilter">
+                        <option value="">All Grades</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="F">F</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <button class="btn btn-outline-secondary w-100" id="printResultsBtn">
+                        <i class="fa-solid fa-print me-1"></i>Print
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                      <thead>
+                        <tr>
+                          <th>Student ID</th>
+                          <th>Student Name</th>
+                          <th>CA Score</th>
+                          <th>Exam Score</th>
+                          <th>Total</th>
+                          <th>Grade</th>
+                          <th>Position</th>
+                        </tr>
+                      </thead>
+                      <tbody id="viewResultsBody">
+                        <!-- Results for viewing will be populated here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                
+                <!-- Results Analysis Tab -->
+                <div class="tab-pane fade" id="analysis" role="tabpanel">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="card p-3 mb-4">
+                        <h5 class="text-center">Grade Distribution</h5>
+                        <div class="chart-container" style="position: relative; height:250px;">
+                          <canvas id="gradeDistributionChart"></canvas>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="card p-3 mb-4">
+                        <h5 class="text-center">Score Statistics</h5>
+                        <div class="stats-container">
+                          <div class="row text-center">
+                            <div class="col-4">
+                              <h2 class="text-primary" id="avgScore">0</h2>
+                              <small>Average Score</small>
+                            </div>
+                            <div class="col-4">
+                              <h2 class="text-success" id="highestScore">0</h2>
+                              <small>Highest Score</small>
+                            </div>
+                            <div class="col-4">
+                              <h2 class="text-danger" id="lowestScore">0</h2>
+                              <small>Lowest Score</small>
+                            </div>
+                          </div>
+                          <div class="mt-3">
+                            <div class="d-flex justify-content-between mb-1">
+                              <span>Pass Rate</span>
+                              <span id="passRate">0%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                              <div class="progress-bar bg-success" role="progressbar" id="passRateBar" style="width: 0%"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="card p-3">
+                    <h5 class="mb-3">Performance Overview</h5>
+                    <div class="chart-container" style="position: relative; height:300px;">
+                      <canvas id="performanceChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recently Updated Results -->
+            <div class="card p-4">
+              <h5 class="mb-3"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recently Updated Results</h5>
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Term</th>
+                      <th>Students</th>
+                      <th>Last Updated</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Basic Mathematics</td>
+                      <td>First Term 2023/2024</td>
+                      <td>22/22</td>
+                      <td>Mar 15, 2023 14:30</td>
+                      <td><span class="badge bg-success">Completed</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Shapes & Colors</td>
+                      <td>First Term 2023/2024</td>
+                      <td>15/18</td>
+                      <td>Mar 14, 2023 10:15</td>
+                      <td><span class="badge bg-warning">In Progress</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fa-solid fa-pen"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Edit Result Modal -->
+    <div class="modal fade" id="editResultModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Result</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editResultForm">
+              <input type="hidden" id="editStudentId">
+              <div class="mb-3">
+                <label class="form-label">Student</label>
+                <p class="form-control-static" id="editStudentName"></p>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="editCaScore" class="form-label">CA Score (Max: 30)</label>
+                  <input type="number" class="form-control" id="editCaScore" min="0" max="30" step="0.5" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="editExamScore" class="form-label">Exam Score (Max: 70)</label>
+                  <input type="number" class="form-control" id="editExamScore" min="0" max="70" step="0.5" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Total Score</label>
+                <p class="form-control-static" id="editTotalScore">0</p>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Grade</label>
+                <p class="form-control-static" id="editGrade"></p>
+              </div>
+              <div class="mb-3">
+                <label for="editRemarks" class="form-label">Remarks</label>
+                <textarea class="form-control" id="editRemarks" rows="2"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="updateResultBtn">Update Result</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Sample student data
+      const students = {
+        1: [ // Shapes & Colors students
+          { id: 101, name: "Emma Thompson", photo: "https://ui-avatars.com/api/?name=Emma+Thompson&background=FF6B6B&color=fff" },
+          { id: 102, name: "Noah Johnson", photo: "https://ui-avatars.com/api/?name=Noah+Johnson&background=FF6B6B&color=fff" },
+          { id: 103, name: "Olivia Davis", photo: "https://ui-avatars.com/api/?name=Olivia+Davis&background=FF6B6B&color=fff" },
+          { id: 104, name: "Liam Wilson", photo: "https://ui-avatars.com/api/?name=Liam+Wilson&background=FF6B6B&color=fff" },
+          { id: 105, name: "Ava Brown", photo: "https://ui-avatars.com/api/?name=Ava+Brown&background=FF6B6B&color=fff" }
+        ],
+        2: [ // Basic Mathematics students
+          { id: 201, name: "James Wilson", photo: "https://ui-avatars.com/api/?name=James+Wilson&background=4ECDC4&color=fff" },
+          { id: 202, name: "Sophia Brown", photo: "https://ui-avatars.com/api/?name=Sophia+Brown&background=4ECDC4&color=fff" },
+          { id: 203, name: "William Taylor", photo: "https://ui-avatars.com/api/?name=William+Taylor&background=4ECDC4&color=fff" },
+          { id: 204, name: "Isabella Martinez", photo: "https://ui-avatars.com/api/?name=Isabella+Martinez&background=4ECDC4&color=fff" },
+          { id: 205, name: "Mason Anderson", photo: "https://ui-avatars.com/api/?name=Mason+Anderson&background=4ECDC4&color=fff" }
+        ],
+        3: [ // General Science students
+          { id: 301, name: "Sophia Martinez", photo: "https://ui-avatars.com/api/?name=Sophia+Martinez&background=FFD166&color=000" },
+          { id: 302, name: "Benjamin Thomas", photo: "https://ui-avatars.com/api/?name=Benjamin+Thomas&background=FFD166&color=000" },
+          { id: 303, name: "Charlotte Garcia", photo: "https://ui-avatars.com/api/?name=Charlotte+Garcia&background=FFD166&color=000" },
+          { id: 304, name: "Elijah Rodriguez", photo: "https://ui-avatars.com/api/?name=Elijah+Rodriguez&background=FFD166&color=000" },
+          { id: 305, name: "Amelia Lewis", photo: "https://ui-avatars.com/api/?name=Amelia+Lewis&background=FFD166&color=000" }
+        ]
+      };
+
+      // Sample results data
+      const sampleResults = {
+        1: { // Course ID 1
+          1: { // Term 1
+            "2022-2023": [
+              { studentId: 101, ca: 25, exam: 62, total: 87, grade: "A", remarks: "Excellent performance" },
+              { studentId: 102, ca: 20, exam: 55, total: 75, grade: "B", remarks: "Good effort" },
+              { studentId: 103, ca: 18, exam: 50, total: 68, grade: "C", remarks: "Satisfactory" },
+              { studentId: 104, ca: 15, exam: 40, total: 55, grade: "D", remarks: "Needs improvement" },
+              { studentId: 105, ca: 10, exam: 35, total: 45, grade: "F", remarks: "Failed" }
+            ]
+          }
+        }
+      };
+
+      // Current state
+      let currentCourse = null;
+      let currentTerm = null;
+      let currentSession = null;
+      let currentResults = [];
+
+      // DOM elements
+      const courseSelect = document.getElementById('courseSelect');
+      const termSelect = document.getElementById('termSelect');
+      const sessionSelect = document.getElementById('sessionSelect');
+      const loadResultsBtn = document.getElementById('loadResultsBtn');
+      const resultsSection = document.getElementById('resultsSection');
+      const resultsTitle = document.getElementById('resultsTitle');
+      const resultsTableBody = document.getElementById('resultsTableBody');
+      const saveResultsBtn = document.getElementById('saveResultsBtn');
+      const editResultModal = new bootstrap.Modal(document.getElementById('editResultModal'));
+
+      // Initialize the page
+      document.addEventListener('DOMContentLoaded', function() {
+        setupEventListeners();
+      });
+
+      // Set up event listeners
+      function setupEventListeners() {
+        // Sidebar toggle
+        document.getElementById("toggleSidebar").addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("collapsed");
+        });
+        
+        // Load results button
+        loadResultsBtn.addEventListener('click', loadStudentsForResults);
+        
+        // Save results button
+        saveResultsBtn.addEventListener('click', saveAllResults);
+        
+        // Update result button in modal
+        document.getElementById('updateResultBtn').addEventListener('click', updateStudentResult);
+        
+        // CA and Exam score changes in modal
+        document.getElementById('editCaScore').addEventListener('input', calculateTotalAndGrade);
+        document.getElementById('editExamScore').addEventListener('input', calculateTotalAndGrade);
+        
+        // Export results button
+        document.getElementById('exportResultsBtn').addEventListener('click', exportResults);
+      }
+
+      // Load students for the selected course
+      function loadStudentsForResults() {
+        const courseId = courseSelect.value;
+        const term = termSelect.value;
+        const session = sessionSelect.value;
+        
+        if (!courseId) {
+          alert('Please select a course first');
+          return;
+        }
+        
+        currentCourse = courseId;
+        currentTerm = term;
+        currentSession = session;
+        
+        // Show results section
+        resultsSection.style.display = 'block';
+        
+        // Update results title
+        const courseName = courseSelect.options[courseSelect.selectedIndex].text;
+        resultsTitle.textContent = `Results for ${courseName} - Term ${term} ${session}`;
+        
+        // Load student data
+        const courseStudents = students[courseId] || [];
+        
+        // Check if we have existing results for this selection
+        const existingResults = sampleResults[courseId] && sampleResults[courseId][term] && sampleResults[courseId][term][session];
+        
+        // Initialize current results array
+        currentResults = [];
+        
+        // Populate results table
+        resultsTableBody.innerHTML = '';
+        courseStudents.forEach((student, index) => {
+          // Find existing result for this student if available
+          const existingResult = existingResults ? existingResults.find(r => r.studentId === student.id) : null;
+          
+          // Add to current results
+          const result = existingResult || { 
+            studentId: student.id, 
+            ca: '', 
+            exam: '', 
+            total: 0, 
+            grade: '', 
+            remarks: '' 
+          };
+          currentResults.push(result);
+          
+          // Create table row
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>
+              <img src="${student.photo}" alt="${student.name}" class="student-photo me-2">
+              ${student.name}
+            </td>
+            <td>
+              <input type="number" class="form-control input-score ca-score" 
+                     data-student-id="${student.id}" 
+                     value="${result.ca}" min="0" max="30" step="0.5">
+            </td>
+            <td>
+              <input type="number" class="form-control input-score exam-score" 
+                     data-student-id="${student.id}" 
+                     value="${result.exam}" min="0" max="70" step="0.5">
+            </td>
+            <td class="total-score" data-student-id="${student.id}">${result.total}</td>
+            <td class="grade-cell ${getGradeClass(result.grade)}" data-student-id="${student.id}">${result.grade}</td>
+            <td class="remarks-cell" data-student-id="${student.id}">${result.remarks}</td>
+            <td class="action-buttons">
+              <button class="btn btn-sm btn-outline-primary edit-result" data-student-id="${student.id}">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger clear-result" data-student-id="${student.id}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          `;
+          
+          resultsTableBody.appendChild(row);
+        });
+        
+        // Add event listeners to input fields
+        addInputEventListeners();
+        
+        // Update the view tab
+        updateViewTab();
+        
+        // Update analysis tab
+        updateAnalysisTab();
+      }
+
+      // Add event listeners to input fields for automatic calculation
+      function addInputEventListeners() {
+        // CA score changes
+        document.querySelectorAll('.ca-score').forEach(input => {
+          input.addEventListener('input', function() {
+            const studentId = parseInt(this.dataset.studentId);
+            updateStudentResultUI(studentId);
+          });
+        });
+        
+        // Exam score changes
+        document.querySelectorAll('.exam-score').forEach(input => {
+          input.addEventListener('input', function() {
+            const studentId = parseInt(this.dataset.studentId);
+            updateStudentResultUI(studentId);
+          });
+        });
+        
+        // Edit result buttons
+        document.querySelectorAll('.edit-result').forEach(button => {
+          button.addEventListener('click', function() {
+            const studentId = parseInt(this.dataset.studentId);
+            openEditModal(studentId);
+          });
+        });
+        
+        // Clear result buttons
+        document.querySelectorAll('.clear-result').forEach(button => {
+          button.addEventListener('click', function() {
+            const studentId = parseInt(this.dataset.studentId);
+            clearStudentResult(studentId);
+          });
+        });
+      }
+
+      // Update student result in UI
+      function updateStudentResultUI(studentId) {
+        const caInput = document.querySelector(`.ca-score[data-student-id="${studentId}"]`);
+        const examInput = document.querySelector(`.exam-score[data-student-id="${studentId}"]`);
+        const totalCell = document.querySelector(`.total-score[data-student-id="${studentId}"]`);
+        const gradeCell = document.querySelector(`.grade-cell[data-student-id="${studentId}"]`);
+        
+        const caScore = parseFloat(caInput.value) || 0;
+        const examScore = parseFloat(examInput.value) || 0;
+        const totalScore = caScore + examScore;
+        
+        // Update total
+        totalCell.textContent = totalScore;
+        
+        // Calculate grade
+        const grade = calculateGrade(totalScore);
+        
+        // Update grade cell
+        gradeCell.textContent = grade;
+        gradeCell.className = `grade-cell ${getGradeClass(grade)}`;
+        
+        // Update current results
+        const resultIndex = currentResults.findIndex(r => r.studentId === studentId);
+        if (resultIndex !== -1) {
+          currentResults[resultIndex].ca = caScore;
+          currentResults[resultIndex].exam = examScore;
+          currentResults[resultIndex].total = totalScore;
+          currentResults[resultIndex].grade = grade;
+        }
+      }
+
+      // Open edit modal for a student
+      function openEditModal(studentId) {
+        const result = currentResults.find(r => r.studentId === studentId);
+        const student = students[currentCourse].find(s => s.id === studentId);
+        
+        if (!result || !student) return;
+        
+        // Populate modal fields
+        document.getElementById('editStudentId').value = studentId;
+        document.getElementById('editStudentName').textContent = student.name;
+        document.getElementById('editCaScore').value = result.ca;
+        document.getElementById('editExamScore').value = result.exam;
+        
+        // Calculate and set total and grade
+        calculateTotalAndGrade();
+        
+        // Set remarks
+        document.getElementById('editRemarks').value = result.remarks || '';
+        
+        // Show modal
+        editResultModal.show();
+      }
+
+      // Calculate total and grade based on CA and Exam scores
+      function calculateTotalAndGrade() {
+        const caScore = parseFloat(document.getElementById('editCaScore').value) || 0;
+        const examScore = parseFloat(document.getElementById('editExamScore').value) || 0;
+        const totalScore = caScore + examScore;
+        const grade = calculateGrade(totalScore);
+        
+        document.getElementById('editTotalScore').textContent = totalScore;
+        document.getElementById('editGrade').textContent = grade;
+        document.getElementById('editGrade').className = getGradeClass(grade);
+      }
+
+      // Update student result from modal
+      function updateStudentResult() {
+        const studentId = parseInt(document.getElementById('editStudentId').value);
+        const caScore = parseFloat(document.getElementById('editCaScore').value) || 0;
+        const examScore = parseFloat(document.getElementById('editExamScore').value) || 0;
+        const remarks = document.getElementById('editRemarks').value;
+        
+        // Update the input fields in the table
+        const caInput = document.querySelector(`.ca-score[data-student-id="${studentId}"]`);
+        const examInput = document.querySelector(`.exam-score[data-student-id="${studentId}"]`);
+        const remarksCell = document.querySelector(`.remarks-cell[data-student-id="${studentId}"]`);
+        
+        if (caInput) caInput.value = caScore;
+        if (examInput) examInput.value = examScore;
+        if (remarksCell) remarksCell.textContent = remarks;
+        
+        // Update UI
+        updateStudentResultUI(studentId);
+        
+        // Update current results
+        const resultIndex = currentResults.findIndex(r => r.studentId === studentId);
+        if (resultIndex !== -1) {
+          currentResults[resultIndex].ca = caScore;
+          currentResults[resultIndex].exam = examScore;
+          currentResults[resultIndex].remarks = remarks;
+        }
+        
+        // Close modal
+        editResultModal.hide();
+      }
+
+      // Clear student result
+      function clearStudentResult(studentId) {
+        if (confirm('Are you sure you want to clear this student\'s result?')) {
+          // Clear input fields
+          const caInput = document.querySelector(`.ca-score[data-student-id="${studentId}"]`);
+          const examInput = document.querySelector(`.exam-score[data-student-id="${studentId}"]`);
+          const totalCell = document.querySelector(`.total-score[data-student-id="${studentId}"]`);
+          const gradeCell = document.querySelector(`.grade-cell[data-student-id="${studentId}"]`);
+          const remarksCell = document.querySelector(`.remarks-cell[data-student-id="${studentId}"]`);
+          
+          if (caInput) caInput.value = '';
+          if (examInput) examInput.value = '';
+          if (totalCell) totalCell.textContent = '0';
+          if (gradeCell) {
+            gradeCell.textContent = '';
+            gradeCell.className = 'grade-cell';
+          }
+          if (remarksCell) remarksCell.textContent = '';
+          
+          // Update current results
+          const resultIndex = currentResults.findIndex(r => r.studentId === studentId);
+          if (resultIndex !== -1) {
+            currentResults[resultIndex].ca = '';
+            currentResults[resultIndex].exam = '';
+            currentResults[resultIndex].total = 0;
+            currentResults[resultIndex].grade = '';
+            currentResults[resultIndex].remarks = '';
+          }
+        }
+      }
+
+      // Save all results
+      function saveAllResults() {
+        // In a real application, this would send data to the server
+        alert('Results saved successfully!');
+        
+        // Update the view tab with saved data
+        updateViewTab();
+        updateAnalysisTab();
+      }
+
+      // Update view tab with current results
+      function updateViewTab() {
+        const viewResultsBody = document.getElementById('viewResultsBody');
+        viewResultsBody.innerHTML = '';
+        
+        if (currentResults.length === 0) {
+          viewResultsBody.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center py-4">
+                <i class="fa-solid fa-clipboard-list fa-2x text-muted mb-2"></i>
+                <p class="text-muted">No results available</p>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+        
+        // Sort results by total score (descending)
+        const sortedResults = [...currentResults].sort((a, b) => b.total - a.total);
+        
+        sortedResults.forEach((result, index) => {
+          const student = students[currentCourse].find(s => s.id === result.studentId);
+          if (!student) return;
+          
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${result.ca || '-'}</td>
+            <td>${result.exam || '-'}</td>
+            <td>${result.total || '-'}</td>
+            <td class="${getGradeClass(result.grade)}">${result.grade || '-'}</td>
+            <td>${index + 1}</td>
+          `;
+          
+          viewResultsBody.appendChild(row);
+        });
+      }
+
+      // Update analysis tab with charts and statistics
+      function updateAnalysisTab() {
+        // Calculate statistics
+        const validResults = currentResults.filter(r => r.total > 0);
+        const scores = validResults.map(r => r.total);
+        
+        if (scores.length === 0) {
+          document.getElementById('avgScore').textContent = '0';
+          document.getElementById('highestScore').textContent = '0';
+          document.getElementById('lowestScore').textContent = '0';
+          document.getElementById('passRate').textContent = '0%';
+          document.getElementById('passRateBar').style.width = '0%';
+          return;
+        }
+        
+        const avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
+        const highestScore = Math.max(...scores);
+        const lowestScore = Math.min(...scores);
+        const passRate = (scores.filter(s => s >= 50).length / scores.length) * 100;
+        
+        document.getElementById('avgScore').textContent = avgScore.toFixed(1);
+        document.getElementById('highestScore').textContent = highestScore;
+        document.getElementById('lowestScore').textContent = lowestScore;
+        document.getElementById('passRate').textContent = `${passRate.toFixed(1)}%`;
+        document.getElementById('passRateBar').style.width = `${passRate}%`;
+        
+        // Grade distribution
+        const gradeCounts = {
+          'A': validResults.filter(r => r.grade === 'A').length,
+          'B': validResults.filter(r => r.grade === 'B').length,
+          'C': validResults.filter(r => r.grade === 'C').length,
+          'D': validResults.filter(r => r.grade === 'D').length,
+          'F': validResults.filter(r => r.grade === 'F').length
+        };
+        
+        // Update charts (simplified for this example)
+        // In a real application, you would use Chart.js to create visualizations
+        console.log('Grade distribution:', gradeCounts);
+        console.log('Scores for performance chart:', scores);
+      }
+
+      // Export results
+      function exportResults() {
+        // In a real application, this would generate a CSV or Excel file
+        alert('Results exported successfully!');
+      }
+
+      // Helper function to calculate grade based on total score
+      function calculateGrade(score) {
+        if (score >= 80) return 'A';
+        if (score >= 70) return 'B';
+        if (score >= 60) return 'C';
+        if (score >= 50) return 'D';
+        return 'F';
+      }
+
+      // Helper function to get CSS class for grade
+      function getGradeClass(grade) {
+        switch(grade) {
+          case 'A': return 'grade-A';
+          case 'B': return 'grade-B';
+          case 'C': return 'grade-C';
+          case 'D': return 'grade-D';
+          case 'F': return 'grade-F';
+          default: return '';
+        }
+      }
+    </script>
+  </body>
+</html>

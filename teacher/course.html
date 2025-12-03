@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KHIS Teacher - Course Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body {
+        background: linear-gradient(135deg, #0056b3, #ffffff);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .sidebar {
+        background-color: #102336;
+        min-height: 100vh;
+        color: white;
+        padding-top: 1rem;
+        transition: width 0.3s ease-in-out;
+      }
+      .sidebar h3 {
+        font-weight: 600;
+        color: #fff;
+        transition: opacity 0.3s ease;
+      }
+      .sidebar .nav-link {
+        color: #cfd8dc;
+        margin: 6px 0;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        padding: 10px 15px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: #0055a5;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .sidebar .nav-link i {
+        margin-right: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .sidebar.collapsed h3,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+      }
+      .sidebar.collapsed .nav-link i {
+        margin: 0;
+      }
+      .toggle-btn {
+        cursor: pointer;
+        font-size: 1.2rem;
+        margin-right: 15px;
+      }
+      .topbar {
+        background: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+      }
+
+      /* Cards */
+      .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      
+      /* Course cards */
+      .course-card {
+        height: 100%;
+      }
+      .course-progress {
+        height: 8px;
+      }
+      
+      /* Grade table */
+      .grade-table th {
+        background-color: #f8f9fa;
+      }
+      .grade-table tr:hover {
+        background-color: #f1f7ff;
+      }
+      
+      /* Profile section */
+      .profile-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 4px solid #fff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      
+      /* Level badges */
+      .badge-nursery {
+        background-color: #FF6B6B;
+      }
+      .badge-primary {
+        background-color: #4ECDC4;
+      }
+      .badge-secondary {
+        background-color: #FFD166;
+        color: #000;
+      }
+      
+      /* Subject icons */
+      .subject-icon {
+        font-size: 1.5rem;
+        margin-right: 10px;
+      }
+      
+      /* Course management specific styles */
+      .module-item {
+        border-left: 3px solid #0d6efd;
+        margin-bottom: 10px;
+      }
+      .resource-item {
+        padding: 10px;
+        border-radius: 6px;
+        background-color: #f8f9fa;
+        margin-bottom: 8px;
+      }
+      .assignment-item {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        margin-bottom: 10px;
+      }
+      .assignment-due {
+        font-size: 0.85rem;
+      }
+      .btn-course-action {
+        margin-right: 5px;
+        margin-bottom: 5px;
+      }
+      .course-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .course-content.show {
+        max-height: 1000px;
+      }
+      .student-submission {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+          <div class="text-center mb-4">
+            <h3 class="mt-3">KHIS Teacher</h3>
+          </div>
+          <ul class="nav flex-column px-2">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="course-management.html" class="nav-link active">
+                <i class="fa-solid fa-book"></i> <span>My Courses</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="grades.html" class="nav-link">
+                <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">
+                <i class="fa-solid fa-user"></i> <span>Profile</span>
+              </a>
+            </li>
+            <li class="nav-item mt-3">
+              <a href="./logout.php" class="nav-link text-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-10 content">
+          <!-- Topbar -->
+          <div class="topbar p-4 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <span class="toggle-btn" id="toggleSidebar">
+                <i class="fa-solid fa-bars"></i>
+              </span>
+              <h4 class="mb-0 ms-3">Course Management</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="me-3">Welcome, <strong>Ms. Emily Wilson</strong></span>
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  <i class="fa-solid fa-gear"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-user me-2"></i>Profile</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-bell me-2"></i>Notifications</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="./logout.php"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Management Content -->
+          <div class="container mt-4">
+            <!-- Course Filter and Search -->
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="Search courses..." id="courseSearch">
+                  <button class="btn btn-primary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <select class="form-select" id="levelFilter">
+                  <option value="">All Levels</option>
+                  <option value="nursery">Nursery</option>
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select class="form-select" id="statusFilter">
+                  <option value="">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- My Courses Section -->
+            <div class="card p-4 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0"><i class="fa-solid fa-book me-2"></i>My Courses</h4>
+                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createCourseModal">
+                  <i class="fa-solid fa-plus me-1"></i>New Course
+                </button>
+              </div>
+              
+              <div class="row g-4" id="coursesContainer">
+                <!-- Course cards will be dynamically loaded here -->
+              </div>
+            </div>
+
+            <!-- Course Detail Section (initially hidden) -->
+            <div class="card p-4 mb-4" id="courseDetailSection" style="display: none;">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0" id="detailCourseTitle">Course Details</h4>
+                <button class="btn btn-sm btn-outline-secondary" id="backToCourses">
+                  <i class="fa-solid fa-arrow-left me-1"></i>Back to Courses
+                </button>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-8">
+                  <!-- Course Content Tabs -->
+                  <ul class="nav nav-tabs" id="courseTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" id="modules-tab" data-bs-toggle="tab" data-bs-target="#modules" type="button" role="tab">Modules</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="assignments-tab" data-bs-toggle="tab" data-bs-target="#assignments" type="button" role="tab">Assignments</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="students-tab" data-bs-toggle="tab" data-bs-target="#students" type="button" role="tab">Students</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="analytics-tab" data-bs-toggle="tab" data-bs-target="#analytics" type="button" role="tab">Analytics</button>
+                    </li>
+                  </ul>
+                  
+                  <div class="tab-content p-3 border-start border-end border-bottom" id="courseTabContent">
+                    <!-- Modules Tab -->
+                    <div class="tab-pane fade show active" id="modules" role="tabpanel">
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Course Modules</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addModuleModal">
+                          <i class="fa-solid fa-plus me-1"></i>Add Module
+                        </button>
+                      </div>
+                      
+                      <div id="modulesList">
+                        <!-- Modules will be loaded here -->
+                      </div>
+                    </div>
+                    
+                    <!-- Assignments Tab -->
+                    <div class="tab-pane fade" id="assignments" role="tabpanel">
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Course Assignments</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addAssignmentModal">
+                          <i class="fa-solid fa-plus me-1"></i>Create Assignment
+                        </button>
+                      </div>
+                      
+                      <div id="assignmentsList">
+                        <!-- Assignments will be loaded here -->
+                      </div>
+                    </div>
+                    
+                    <!-- Students Tab -->
+                    <div class="tab-pane fade" id="students" role="tabpanel">
+                      <h5>Enrolled Students</h5>
+                      <div class="table-responsive">
+                        <table class="table table-hover">
+                          <thead>
+                            <tr>
+                              <th>Student Name</th>
+                              <th>Progress</th>
+                              <th>Last Activity</th>
+                              <th>Actions</th>
+                            </tr>
+                          </thead>
+                          <tbody id="studentsList">
+                            <!-- Students will be loaded here -->
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    
+                    <!-- Analytics Tab -->
+                    <div class="tab-pane fade" id="analytics" role="tabpanel">
+                      <h5>Course Analytics</h5>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="card p-3 text-center">
+                            <h6>Average Progress</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                              <div class="progress-bar" role="progressbar" style="width: 75%">75%</div>
+                            </div>
+                            <small class="text-muted">Class average completion rate</small>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="card p-3 text-center">
+                            <h6>Assignment Submission Rate</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                              <div class="progress-bar bg-success" role="progressbar" style="width: 88%">88%</div>
+                            </div>
+                            <small class="text-muted">Percentage of assignments submitted</small>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="mt-4">
+                        <h6>Grade Distribution</h6>
+                        <div class="chart-container" style="position: relative; height:300px;">
+                          <canvas id="gradeChart"></canvas>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4">
+                  <!-- Course Info Card -->
+                  <div class="card p-3 mb-3">
+                    <h5>Course Information</h5>
+                    <div id="courseInfo">
+                      <!-- Course info will be loaded here -->
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                      <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editCourseModal">
+                        <i class="fa-solid fa-pen me-1"></i>Edit Course Details
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <!-- Recent Activity -->
+                  <div class="card p-3">
+                    <h5>Recent Activity</h5>
+                    <ul class="list-group list-group-flush" id="recentActivity">
+                      <li class="list-group-item px-0">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0">
+                            <i class="fa-solid fa-file text-primary"></i>
+                          </div>
+                          <div class="flex-grow-1 ms-3">
+                            <p class="mb-0">New assignment added</p>
+                            <small class="text-muted">2 hours ago</small>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="list-group-item px-0">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0">
+                            <i class="fa-solid fa-user-plus text-success"></i>
+                          </div>
+                          <div class="flex-grow-1 ms-3">
+                            <p class="mb-0">5 new students enrolled</p>
+                            <small class="text-muted">1 day ago</small>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div class="modal fade" id="createCourseModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Create New Course</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="createCourseForm">
+              <div class="mb-3">
+                <label for="courseTitle" class="form-label">Course Title</label>
+                <input type="text" class="form-control" id="courseTitle" required>
+              </div>
+              <div class="mb-3">
+                <label for="courseDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="courseDescription" rows="3"></textarea>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="courseLevel" class="form-label">Level</label>
+                  <select class="form-select" id="courseLevel" required>
+                    <option value="">Select Level</option>
+                    <option value="nursery">Nursery</option>
+                    <option value="primary">Primary</option>
+                    <option value="secondary">Secondary</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="courseSection" class="form-label">Section</label>
+                  <input type="text" class="form-control" id="courseSection">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="courseImage" class="form-label">Course Image</label>
+                <input type="file" class="form-control" id="courseImage" accept="image/*">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveCourseBtn">Create Course</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Module Modal -->
+    <div class="modal fade" id="addModuleModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add New Module</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="addModuleForm">
+              <div class="mb-3">
+                <label for="moduleTitle" class="form-label">Module Title</label>
+                <input type="text" class="form-control" id="moduleTitle" required>
+              </div>
+              <div class="mb-3">
+                <label for="moduleDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="moduleDescription" rows="3"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Add Resources</label>
+                <div class="input-group mb-2">
+                  <input type="file" class="form-control" id="moduleResource">
+                  <button class="btn btn-outline-secondary" type="button">Add</button>
+                </div>
+                <div id="moduleResourcesList"></div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveModuleBtn">Add Module</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Assignment Modal -->
+    <div class="modal fade" id="addAssignmentModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Create New Assignment</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="addAssignmentForm">
+              <div class="mb-3">
+                <label for="assignmentTitle" class="form-label">Assignment Title</label>
+                <input type="text" class="form-control" id="assignmentTitle" required>
+              </div>
+              <div class="mb-3">
+                <label for="assignmentInstructions" class="form-label">Instructions</label>
+                <textarea class="form-control" id="assignmentInstructions" rows="3"></textarea>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="assignmentDueDate" class="form-label">Due Date</label>
+                  <input type="datetime-local" class="form-control" id="assignmentDueDate" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="assignmentPoints" class="form-label">Points</label>
+                  <input type="number" class="form-control" id="assignmentPoints" min="0" value="100">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="assignmentFile" class="form-label">Attachment (Optional)</label>
+                <input type="file" class="form-control" id="assignmentFile">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveAssignmentBtn">Create Assignment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Course Modal -->
+    <div class="modal fade" id="editCourseModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Course Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editCourseForm">
+              <div class="mb-3">
+                <label for="editCourseTitle" class="form-label">Course Title</label>
+                <input type="text" class="form-control" id="editCourseTitle" required>
+              </div>
+              <div class="mb-3">
+                <label for="editCourseDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="editCourseDescription" rows="3"></textarea>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="editCourseLevel" class="form-label">Level</label>
+                  <select class="form-select" id="editCourseLevel" required>
+                    <option value="nursery">Nursery</option>
+                    <option value="primary">Primary</option>
+                    <option value="secondary">Secondary</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="editCourseSection" class="form-label">Section</label>
+                  <input type="text" class="form-control" id="editCourseSection">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Status</label>
+                <div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="courseStatus" id="statusActive" value="active">
+                    <label class="form-check-label" for="statusActive">Active</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="courseStatus" id="statusUpcoming" value="upcoming">
+                    <label class="form-check-label" for="statusUpcoming">Upcoming</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="courseStatus" id="statusCompleted" value="completed">
+                    <label class="form-check-label" for="statusCompleted">Completed</label>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="updateCourseBtn">Update Course</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Sample course data
+      const courses = [
+        {
+          id: 1,
+          title: "Shapes & Colors",
+          description: "Introduction to basic shapes and color recognition",
+          level: "nursery",
+          section: "Section A",
+          progress: 85,
+          students: 18,
+          activities: 3,
+          status: "active",
+          modules: [
+            {
+              id: 1,
+              title: "Basic Shapes",
+              description: "Introduction to circle, square, triangle, and rectangle",
+              resources: [
+                { name: "Shapes Flashcards.pdf", type: "pdf" },
+                { name: "Shape Song Video.mp4", type: "video" }
+              ]
+            },
+            {
+              id: 2,
+              title: "Color Identification",
+              description: "Learning primary and secondary colors",
+              resources: [
+                { name: "Color Wheel Activity.pdf", type: "pdf" },
+                { name: "Mixing Colors Lab.docx", type: "doc" }
+              ]
+            }
+          ],
+          assignments: [
+            {
+              id: 1,
+              title: "Shape Recognition Worksheet",
+              dueDate: "2023-04-10T23:59",
+              points: 100,
+              submissions: 15
+            },
+            {
+              id: 2,
+              title: "Color Mixing Experiment",
+              dueDate: "2023-04-17T23:59",
+              points: 100,
+              submissions: 12
+            }
+          ],
+          students: [
+            { id: 1, name: "Emma Thompson", progress: 90, lastActivity: "2023-03-15" },
+            { id: 2, name: "Noah Johnson", progress: 78, lastActivity: "2023-03-14" },
+            { id: 3, name: "Olivia Davis", progress: 95, lastActivity: "2023-03-16" }
+          ]
+        },
+        {
+          id: 2,
+          title: "Basic Mathematics",
+          description: "Introduction to multiplication and division",
+          level: "primary",
+          section: "Section B",
+          progress: 70,
+          students: 22,
+          activities: 5,
+          status: "active",
+          modules: [
+            {
+              id: 1,
+              title: "Multiplication Basics",
+              description: "Learning times tables 1-10",
+              resources: [
+                { name: "Multiplication Chart.pdf", type: "pdf" },
+                { name: "Times Tables Practice.xlsx", type: "excel" }
+              ]
+            }
+          ],
+          assignments: [
+            {
+              id: 1,
+              title: "Multiplication Quiz",
+              dueDate: "2023-04-12T23:59",
+              points: 100,
+              submissions: 20
+            }
+          ],
+          students: [
+            { id: 1, name: "James Wilson", progress: 75, lastActivity: "2023-03-14" },
+            { id: 2, name: "Sophia Brown", progress: 82, lastActivity: "2023-03-13" },
+            { id: 3, name: "William Taylor", progress: 68, lastActivity: "2023-03-15" }
+          ]
+        },
+        {
+          id: 3,
+          title: "General Science",
+          description: "Basic principles of physics and chemistry",
+          level: "secondary",
+          section: "Section C",
+          progress: 60,
+          students: 26,
+          activities: 4,
+          status: "upcoming",
+          modules: [],
+          assignments: [],
+          students: []
+        }
+      ];
+
+      // DOM elements
+      const coursesContainer = document.getElementById('coursesContainer');
+      const courseDetailSection = document.getElementById('courseDetailSection');
+      const backToCoursesBtn = document.getElementById('backToCourses');
+      const courseSearch = document.getElementById('courseSearch');
+      const levelFilter = document.getElementById('levelFilter');
+      const statusFilter = document.getElementById('statusFilter');
+
+      // Current selected course
+      let currentCourse = null;
+
+      // Initialize the page
+      document.addEventListener('DOMContentLoaded', function() {
+        renderCourses();
+        setupEventListeners();
+      });
+
+      // Render courses based on filters
+      function renderCourses() {
+        coursesContainer.innerHTML = '';
+        
+        const searchTerm = courseSearch.value.toLowerCase();
+        const levelValue = levelFilter.value;
+        const statusValue = statusFilter.value;
+        
+        const filteredCourses = courses.filter(course => {
+          const matchesSearch = course.title.toLowerCase().includes(searchTerm) || 
+                              course.description.toLowerCase().includes(searchTerm);
+          const matchesLevel = levelValue ? course.level === levelValue : true;
+          const matchesStatus = statusValue ? course.status === statusValue : true;
+          
+          return matchesSearch && matchesLevel && matchesStatus;
+        });
+        
+        if (filteredCourses.length === 0) {
+          coursesContainer.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i class="fa-solid fa-book-open fa-3x text-muted mb-3"></i>
+              <h5 class="text-muted">No courses found</h5>
+              <p class="text-muted">Try adjusting your search or filters</p>
+            </div>
+          `;
+          return;
+        }
+        
+        filteredCourses.forEach(course => {
+          const badgeClass = `badge-${course.level}`;
+          const badgeText = course.level.charAt(0).toUpperCase() + course.level.slice(1);
+          
+          const courseCard = document.createElement('div');
+          courseCard.className = 'col-md-4';
+          courseCard.innerHTML = `
+            <div class="card course-card p-3" data-course-id="${course.id}">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5><i class="fa-solid ${getCourseIcon(course.level)} subject-icon text-${getCourseColor(course.level)}"></i>${course.title}</h5>
+                  <p class="text-muted mb-2">${getLevelText(course.level)} - ${course.section}</p>
+                </div>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <p class="mb-3">${course.description}</p>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">Progress</span>
+                <span>${course.progress}%</span>
+              </div>
+              <div class="progress course-progress mb-3">
+                <div class="progress-bar bg-${getCourseColor(course.level)}" role="progressbar" style="width: ${course.progress}%"></div>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span><i class="fa-solid fa-users me-1"></i> ${course.students} Students</span>
+                <span><i class="fa-solid fa-star me-1"></i> ${course.activities} Activities</span>
+              </div>
+              <div class="d-flex justify-content-between mt-3">
+                <button class="btn btn-sm btn-outline-primary btn-course-action manage-course" data-course-id="${course.id}">
+                  <i class="fa-solid fa-gear me-1"></i>Manage
+                </button>
+                <button class="btn btn-sm btn-outline-secondary btn-course-action view-course" data-course-id="${course.id}">
+                  <i class="fa-solid fa-eye me-1"></i>View
+                </button>
+              </div>
+            </div>
+          `;
+          
+          coursesContainer.appendChild(courseCard);
+        });
+      }
+
+      // Set up event listeners
+      function setupEventListeners() {
+        // Sidebar toggle
+        document.getElementById("toggleSidebar").addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("collapsed");
+        });
+        
+        // Course search and filters
+        courseSearch.addEventListener('input', renderCourses);
+        levelFilter.addEventListener('change', renderCourses);
+        statusFilter.addEventListener('change', renderCourses);
+        
+        // Back to courses button
+        backToCoursesBtn.addEventListener('click', function() {
+          courseDetailSection.style.display = 'none';
+          document.querySelector('.container.mt-4 > .card:first-child').style.display = 'block';
+        });
+        
+        // Delegate events for course cards
+        coursesContainer.addEventListener('click', function(e) {
+          if (e.target.closest('.manage-course') || e.target.closest('.view-course')) {
+            const button = e.target.closest('.manage-course') || e.target.closest('.view-course');
+            const courseId = parseInt(button.dataset.courseId);
+            const course = courses.find(c => c.id === courseId);
+            
+            if (course) {
+              currentCourse = course;
+              showCourseDetail(course);
+            }
+          }
+        });
+        
+        // Save course button
+        document.getElementById('saveCourseBtn').addEventListener('click', function() {
+          // In a real application, this would save to a database
+          alert('Course created successfully!');
+          document.getElementById('createCourseModal').querySelector('.btn-close').click();
+        });
+        
+        // Save module button
+        document.getElementById('saveModuleBtn').addEventListener('click', function() {
+          // In a real application, this would save to a database
+          alert('Module added successfully!');
+          document.getElementById('addModuleModal').querySelector('.btn-close').click();
+        });
+        
+        // Save assignment button
+        document.getElementById('saveAssignmentBtn').addEventListener('click', function() {
+          // In a real application, this would save to a database
+          alert('Assignment created successfully!');
+          document.getElementById('addAssignmentModal').querySelector('.btn-close').click();
+        });
+        
+        // Update course button
+        document.getElementById('updateCourseBtn').addEventListener('click', function() {
+          // In a real application, this would update the course in the database
+          alert('Course updated successfully!');
+          document.getElementById('editCourseModal').querySelector('.btn-close').click();
+        });
+      }
+
+      // Show course detail view
+      function showCourseDetail(course) {
+        document.querySelector('.container.mt-4 > .card:first-child').style.display = 'none';
+        courseDetailSection.style.display = 'block';
+        document.getElementById('detailCourseTitle').textContent = course.title;
+        
+        // Update course info
+        const badgeClass = `badge-${course.level}`;
+        const badgeText = course.level.charAt(0).toUpperCase() + course.level.slice(1);
+        
+        document.getElementById('courseInfo').innerHTML = `
+          <p><strong>Level:</strong> <span class="badge ${badgeClass}">${badgeText}</span></p>
+          <p><strong>Section:</strong> ${course.section}</p>
+          <p><strong>Description:</strong> ${course.description}</p>
+          <p><strong>Students:</strong> ${course.students}</p>
+          <p><strong>Status:</strong> <span class="badge bg-${getStatusColor(course.status)}">${course.status.charAt(0).toUpperCase() + course.status.slice(1)}</span></p>
+        `;
+        
+        // Render modules
+        renderModules(course.modules);
+        
+        // Render assignments
+        renderAssignments(course.assignments);
+        
+        // Render students
+        renderStudents(course.students);
+        
+        // Initialize analytics chart
+        initAnalyticsChart();
+      }
+
+      // Render modules for a course
+      function renderModules(modules) {
+        const modulesList = document.getElementById('modulesList');
+        
+        if (modules.length === 0) {
+          modulesList.innerHTML = `
+            <div class="text-center py-4">
+              <i class="fa-solid fa-folder-open fa-2x text-muted mb-2"></i>
+              <p class="text-muted">No modules added yet</p>
+            </div>
+          `;
+          return;
+        }
+        
+        modulesList.innerHTML = '';
+        modules.forEach(module => {
+          const moduleElement = document.createElement('div');
+          moduleElement.className = 'module-item p-3 bg-light rounded mb-3';
+          moduleElement.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>${module.title}</h6>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary me-1 edit-module" data-module-id="${module.id}">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-module" data-module-id="${module.id}">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-muted mb-2">${module.description}</p>
+            <div class="module-resources">
+              <h6 class="mt-3 mb-2">Resources</h6>
+              ${module.resources.map(resource => `
+                <div class="resource-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <i class="fa-solid fa-file-${resource.type} me-2"></i>
+                    <span>${resource.name}</span>
+                  </div>
+                  <div>
+                    <button class="btn btn-sm btn-outline-primary me-1">
+                      <i class="fa-solid fa-download"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+              <button class="btn btn-sm btn-outline-secondary mt-2 add-resource">
+                <i class="fa-solid fa-plus me-1"></i>Add Resource
+              </button>
+            </div>
+          `;
+          
+          modulesList.appendChild(moduleElement);
+        });
+      }
+
+      // Render assignments for a course
+      function renderAssignments(assignments) {
+        const assignmentsList = document.getElementById('assignmentsList');
+        
+        if (assignments.length === 0) {
+          assignmentsList.innerHTML = `
+            <div class="text-center py-4">
+              <i class="fa-solid fa-clipboard-list fa-2x text-muted mb-2"></i>
+              <p class="text-muted">No assignments created yet</p>
+            </div>
+          `;
+          return;
+        }
+        
+        assignmentsList.innerHTML = '';
+        assignments.forEach(assignment => {
+          const dueDate = new Date(assignment.dueDate);
+          const formattedDate = dueDate.toLocaleDateString() + ' ' + dueDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+          
+          const assignmentElement = document.createElement('div');
+          assignmentElement.className = 'assignment-item';
+          assignmentElement.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>${assignment.title}</h6>
+              <div>
+                <button class="btn btn-sm btn-outline-primary me-1 view-submissions" data-assignment-id="${assignment.id}">
+                  <i class="fa-solid fa-eye me-1"></i>Submissions (${assignment.submissions})
+                </button>
+                <button class="btn btn-sm btn-outline-secondary me-1 edit-assignment" data-assignment-id="${assignment.id}">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-assignment" data-assignment-id="${assignment.id}">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <p class="assignment-due text-muted mb-2">Due: ${formattedDate} | Points: ${assignment.points}</p>
+          `;
+          
+          assignmentsList.appendChild(assignmentElement);
+        });
+      }
+
+      // Render students for a course
+      function renderStudents(students) {
+        const studentsList = document.getElementById('studentsList');
+        
+        if (students.length === 0) {
+          studentsList.innerHTML = `
+            <tr>
+              <td colspan="4" class="text-center py-4">
+                <i class="fa-solid fa-user-slash fa-2x text-muted mb-2"></i>
+                <p class="text-muted">No students enrolled yet</p>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+        
+        studentsList.innerHTML = '';
+        students.forEach(student => {
+          const studentRow = document.createElement('tr');
+          studentRow.innerHTML = `
+            <td>${student.name}</td>
+            <td>
+              <div class="progress" style="height: 8px; width: 100px;">
+                <div class="progress-bar" role="progressbar" style="width: ${student.progress}%"></div>
+              </div>
+              <small>${student.progress}%</small>
+            </td>
+            <td>${student.lastActivity}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary view-student" data-student-id="${student.id}">
+                <i class="fa-solid fa-user"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-secondary message-student" data-student-id="${student.id}">
+                <i class="fa-solid fa-envelope"></i>
+              </button>
+            </td>
+          `;
+          
+          studentsList.appendChild(studentRow);
+        });
+      }
+
+      // Initialize analytics chart
+      function initAnalyticsChart() {
+        const ctx = document.getElementById('gradeChart').getContext('2d');
+        
+        // Sample data for the chart
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['A (90-100)', 'B (80-89)', 'C (70-79)', 'D (60-69)', 'F (<60)'],
+            datasets: [{
+              label: 'Number of Students',
+              data: [8, 12, 4, 2, 0],
+              backgroundColor: [
+                'rgba(75, 192, 192, 0.6)',
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 206, 86, 0.6)',
+                'rgba(255, 159, 64, 0.6)',
+                'rgba(255, 99, 132, 0.6)'
+              ],
+              borderColor: [
+                'rgba(75, 192, 192, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(255, 99, 132, 1)'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      }
+
+      // Helper functions
+      function getCourseIcon(level) {
+        switch(level) {
+          case 'nursery': return 'fa-puzzle-piece';
+          case 'primary': return 'fa-calculator';
+          case 'secondary': return 'fa-flask';
+          default: return 'fa-book';
+        }
+      }
+
+      function getCourseColor(level) {
+        switch(level) {
+          case 'nursery': return 'info';
+          case 'primary': return 'success';
+          case 'secondary': return 'warning';
+          default: return 'primary';
+        }
+      }
+
+      function getLevelText(level) {
+        switch(level) {
+          case 'nursery': return 'Nursery';
+          case 'primary': return 'Primary';
+          case 'secondary': return 'Secondary';
+          default: return level;
+        }
+      }
+
+      function getStatusColor(status) {
+        switch(status) {
+          case 'active': return 'success';
+          case 'upcoming': return 'warning';
+          case 'completed': return 'secondary';
+          default: return 'primary';
+        }
+      }
+    </script>
+  </body>
+</html>

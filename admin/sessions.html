@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KHIS Admin - Academic Sessions</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: linear-gradient(135deg, #0056b3, #ffffff);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .sidebar {
+        background-color: #102336;
+        min-height: 100vh;
+        color: white;
+        padding-top: 1rem;
+        transition: width 0.3s ease-in-out;
+      }
+      .sidebar h3 {
+        font-weight: 600;
+        color: #fff;
+        transition: opacity 0.3s ease;
+      }
+      .sidebar .nav-link {
+        color: #cfd8dc;
+        margin: 6px 0;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        padding: 10px 15px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: #0055a5;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .sidebar .nav-link i {
+        margin-right: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+      .sidebar .dropdown-menu {
+        background-color: #0c1a27;
+        border: none;
+        padding-left: 15px;
+        margin-top: 5px;
+        border-radius: 5px;
+      }
+      .sidebar .dropdown-menu .dropdown-item {
+        color: #cfd8dc;
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        transition: background 0.2s;
+      }
+      .sidebar .dropdown-menu .dropdown-item:hover {
+        background-color: #0055a5;
+        color: #fff;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .sidebar.collapsed h3,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+      }
+      .sidebar.collapsed .nav-link i {
+        margin: 0;
+      }
+      .toggle-btn {
+        cursor: pointer;
+        font-size: 1.2rem;
+        margin-right: 15px;
+      }
+      .topbar {
+        background: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+      }
+      .class-links {
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+      }
+      .class-links a {
+        color: #0d6efd;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 4px;
+        transition: all 0.3s;
+      }
+      .class-links a:hover {
+        background-color: #e9ecef;
+        text-decoration: underline;
+      }
+      .table-responsive {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .table thead {
+        background-color: #0d6efd;
+        color: white;
+      }
+      .status-badge {
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+      .badge-active {
+        background-color: #d1e7dd;
+        color: #0f5132;
+      }
+      .badge-upcoming {
+        background-color: #cfe2ff;
+        color: #084298;
+      }
+      .badge-completed {
+        background-color: #f8d7da;
+        color: #842029;
+      }
+      .session-card {
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+      .session-card:hover {
+        transform: translateY(-5px);
+      }
+      .current-session {
+        border-left: 5px solid #0d6efd;
+      }
+      .modal-content {
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+          <div class="text-center mb-4">
+            <h3 class="mt-3">KHIS Admin</h3>
+          </div>
+          <ul class="nav flex-column px-2">
+            <li class="nav-item">
+              <a href="./dashboard.html" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="./admissions.html" class="nav-link">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Admissions</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="collapse"
+                href="#studentsMenu"
+              >
+                <i class="fa-solid fa-users"></i> <span>Manage Students</span>
+              </a>
+              <div class="collapse" id="studentsMenu">
+                <ul class="dropdown-menu show position-static w-100">
+                  <li>
+                    <a class="dropdown-item" href="./astudent.html"
+                      >Active Students</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./suspended.html"
+                      >Suspended Students</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./terminateds.html"
+                      >Terminated Students</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- Manage Teachers -->
+            <li class="nav-item">
+              <a
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="collapse"
+                href="#teachersMenu"
+              >
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Manage Teachers</span>
+              </a>
+              <div class="collapse" id="teachersMenu">
+                <ul class="dropdown-menu show position-static w-100">
+                  <li>
+                    <a class="dropdown-item" href="./pteach.html"
+                      >Pending Teachers</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./activeteach.html"
+                      >Active Teachers</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./susteach.html">On Leave</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./terminated.html"
+                      >Terminated</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- Academic Setup -->
+            <li class="nav-item">
+              <a
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="collapse"
+                href="#academicMenu"
+              >
+                <i class="fa-solid fa-book-open"></i>
+                <span>Academic Setup</span>
+              </a>
+              <div class="collapse" id="academicMenu">
+                <ul class="dropdown-menu show position-static w-100">
+                  <li>
+                    <a class="dropdown-item" href="./sessions.html"
+                      >Academic Sessions</a
+                    >
+                  </li>
+                  <li>
+                  <a class="dropdown-item" href="./terms.html">Terms</a>
+                </li>
+                  <li>
+                    <a class="dropdown-item" href="./classes.html">Classes</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="./subjects.html">Subjects</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="./events.html" class="nav-link">
+                <i class="fa-solid fa-calendar-plus"></i>
+                <span>Add Events</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="./grades.html" class="nav-link">
+                <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+              </a>
+            </li>
+            <li class="nav-item mt-3">
+              <a href="./logout.php" class="nav-link text-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-10 content">
+          <!-- Topbar -->
+          <div
+            class="topbar p-4 d-flex justify-content-between align-items-center"
+          >
+            <div class="d-flex align-items-center">
+              <span class="toggle-btn" id="toggleSidebar"
+                ><i class="fa-solid fa-bars"></i
+              ></span>
+              <h4 class="mb-0 ms-3">
+                <i class="fa-solid fa-calendar-days text-primary"></i> Academic Sessions
+              </h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-regular fa-bell"></i>
+              <span class="me-3">Welcome, <strong>Admin</strong></span>
+            </div>
+          </div>
+
+          <!-- Current Session Banner -->
+          <div class="container mt-4">
+            <div class="alert alert-info d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="alert-heading mb-1">Current Academic Session: 2023-2024</h5>
+                <p class="mb-0">Started: September 5, 2023 | Ends: June 15, 2024</p>
+              </div>
+              <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#closeSessionModal">
+                <i class="fa-solid fa-lock me-1"></i> Close Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="mb-0">Academic Sessions</h5>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createSessionModal">
+                <i class="fa-solid fa-plus me-1"></i> Create New Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Sessions Table -->
+          <div class="container mt-4">
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Session Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="current-session">
+                    <td><strong>2023-2024</strong></td>
+                    <td>Sep 5, 2023</td>
+                    <td>Jun 15, 2024</td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-primary me-1">
+                        <i class="fa-solid fa-eye"></i> View
+                      </button>
+                      <button class="btn btn-sm btn-outline-secondary" disabled>
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>2022-2023</strong></td>
+                    <td>Sep 1, 2022</td>
+                    <td>Jun 10, 2023</td>
+                    <td><span class="status-badge badge-completed">Completed</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-primary me-1">
+                        <i class="fa-solid fa-eye"></i> View
+                      </button>
+                      <button class="btn btn-sm btn-outline-secondary">
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>2024-2025</strong></td>
+                    <td>Sep 3, 2024</td>
+                    <td>Jun 12, 2025</td>
+                    <td><span class="status-badge badge-upcoming">Upcoming</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-primary me-1">
+                        <i class="fa-solid fa-eye"></i> View
+                      </button>
+                      <button class="btn btn-sm btn-outline-secondary">
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create Session Modal -->
+    <div class="modal fade" id="createSessionModal" tabindex="-1" aria-labelledby="createSessionModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="createSessionModalLabel">Create New Academic Session</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="createSessionForm">
+              <div class="mb-3">
+                <label for="sessionName" class="form-label">Session Name</label>
+                <input type="text" class="form-control" id="sessionName" placeholder="e.g., 2024-2025" required>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="startDate" class="form-label">Start Date</label>
+                  <input type="date" class="form-control" id="startDate" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="endDate" class="form-label">End Date</label>
+                  <input type="date" class="form-control" id="endDate" required>
+                </div>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="setAsCurrent">
+                <label class="form-check-label" for="setAsCurrent">
+                  Set as current session after creation
+                </label>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="createSessionBtn">Create Session</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Close Session Modal -->
+    <div class="modal fade" id="closeSessionModal" tabindex="-1" aria-labelledby="closeSessionModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="closeSessionModalLabel">Close Current Academic Session</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert alert-warning">
+              <i class="fa-solid fa-exclamation-triangle me-2"></i>
+              Closing the current session is an irreversible action. Please make sure all data for this session has been properly recorded.
+            </div>
+            <p>You are about to close the <strong>2023-2024</strong> academic session. After closing:</p>
+            <ul>
+              <li>No further changes can be made to this session's data</li>
+              <li>All grades and attendance will be finalized</li>
+              <li>The session will be marked as completed</li>
+              <li>You can then activate the next academic session</li>
+            </ul>
+            <div class="mb-3">
+              <label for="nextSession" class="form-label">Select next session to activate</label>
+              <select class="form-select" id="nextSession">
+                <option selected value="2024-2025">2024-2025</option>
+                <option value="new">Create a new session</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirmCloseSession">Close Session</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Sidebar toggle
+      document
+        .getElementById("toggleSidebar")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("collapsed");
+        });
+
+      // Form handling for creating new session
+      document.getElementById('createSessionBtn').addEventListener('click', function() {
+        const sessionName = document.getElementById('sessionName').value;
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        
+        if (sessionName && startDate && endDate) {
+          // In a real application, you would send this data to the server
+          alert(`Session "${sessionName}" created successfully!`);
+          document.getElementById('createSessionForm').reset();
+          document.getElementById('createSessionModal').querySelector('.btn-close').click();
+        } else {
+          alert('Please fill all required fields');
+        }
+      });
+
+      // Close session confirmation
+      document.getElementById('confirmCloseSession').addEventListener('click', function() {
+        const nextSession = document.getElementById('nextSession').value;
+        alert(`Current session closed successfully. ${nextSession === 'new' ? 'You can now create a new session.' : 'Next session activated.'}`);
+        document.getElementById('closeSessionModal').querySelector('.btn-close').click();
+      });
+    </script>
+  </body>
+</html>

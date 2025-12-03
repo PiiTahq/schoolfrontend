@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About KHIS</title>
+  <link rel="stylesheet" href="home.css">
+  <!-- Font Awesome CDN -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Open Sans", sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Side Navigation */
+.side-nav {
+  background: white;
+  border-radius: 5px;
+  padding: 1rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 80px;
+}
+.side-nav a {
+  display: block;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  color: #003366;
+  text-decoration: none;
+  border-bottom: 1px solid #eaeaea;
+  transition: color 0.3s;
+}
+.side-nav a:hover {
+  color: #007bff;
+}
+.side-nav a.active {
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* General Section Title */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #003366;
+  margin-bottom: 1rem;
+}
+
+/* Curriculum Section */
+.curriculum-section {
+  padding: 50px 20px;
+  background: #f9fbfd;
+}
+.curriculum-section .section-title {
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+.section-intro {
+  text-align: center;
+  font-size: 1.1em;
+  color: #555;
+  max-width: 800px;
+  margin: auto;
+  margin-bottom: 40px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Curriculum Grid */
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.curriculum-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transform: translateY(30px);
+  opacity: 0;
+  animation: fadeUp 1s ease-in-out forwards;
+}
+.curriculum-card:nth-child(1) { animation-delay: 0.3s; }
+.curriculum-card:nth-child(2) { animation-delay: 0.6s; }
+.curriculum-card:nth-child(3) { animation-delay: 0.9s; }
+.curriculum-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+/* Beyond Academics */
+.beyond-academics {
+  margin-top: 40px;
+  background: #003366;
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease-in-out forwards;
+  animation-delay: 1.2s;
+}
+.beyond-academics ul {
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.8;
+}
+
+/* Academic Facilities */
+.facilities-section {
+  padding: 50px 20px;
+  background: white;
+}
+.facilities-section .section-title {
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.facility-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.facility-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.facility-card h3 {
+  font-size: 1.2em;
+  color: #003366;
+  margin: 15px;
+}
+.facility-card p {
+  font-size: 0.95em;
+  color: #555;
+  padding: 0 15px 15px 15px;
+}
+.facility-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="./home.html">
+      <img src="./images/rework-removebg-preview.png" alt="Logo" style="height:50px; margin-right:10px;">
+      <div class="text-white">
+        <h1 class="mb-0 fs-5 fw-bold">Kraft Haven</h1>
+        <h3 class="mb-0 fs-6 fw-bold">International Schools</h3>
+      </div>
+    </a>
+
+    <!-- Mobile toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="./about.html">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./admissions.html">Admissions</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./academics.html">Academics</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="./login.html"><i class="fa-regular fa-user"></i> PORTAL</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="hero-image">
+      <img
+        src="./images/lusia-komala-widiastuti-NdgBzWnDfYY-unsplash.jpg"
+        class="d-block w-100"
+        alt="Student"
+      />
+    </div>
+    <section class="container py-4">
+      <div class="row">
+        <!-- Side Navigation -->
+        <div class="col-md-3">
+          <div class="side-nav">
+            <a href="#curriculum">Curriculum</a>
+            <a href="#facilities">Academic Facilities</a>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 content">
+          <section class="curriculum-section">
+         <div class="container">
+        <h2 class="section-title">Our Curriculum</h2>
+        <p class="section-intro">
+            At <strong>KHIS</strong>, we go beyond teaching — we nurture lifelong learners, global citizens, 
+            and future leaders. Our unique <strong>triple-curriculum approach</strong> blends Nigerian, 
+            British, and Canadian systems to give students a world-class education and limitless opportunities.
+        </p>
+
+        <div class="curriculum-grid">
+            <!-- Nigerian Curriculum -->
+            <div class="curriculum-card">
+                <h3>Nigerian Curriculum</h3>
+                <p>
+                    Ensuring students excel in national standards through <strong>BECE</strong> and 
+                    <strong>WASSCE</strong>. We build strong foundations in academics, discipline, 
+                    and moral values while fostering cultural pride.
+                </p>
+            </div>
+
+            <!-- British Curriculum -->
+            <div class="curriculum-card">
+                <h3>British Curriculum</h3>
+                <p>
+                    Through <strong>Cambridge Assessment International Education</strong>, we prepare students for 
+                    <strong>Checkpoint</strong> and <strong>IGCSE</strong> exams, 
+                    developing critical thinking, problem-solving, and independent learning skills.
+                </p>
+            </div>
+
+            <!-- Canadian Curriculum -->
+            <div class="curriculum-card">
+                <h3>Canadian Curriculum</h3>
+                <p>
+                    Our <strong>Ontario Secondary School Diploma (OSSD)</strong> program 
+                    uses project-based learning and continuous assessment, recognized by top 
+                    universities in North America and beyond.
+                </p>
+            </div>
+        </div>
+
+        <!-- Beyond Academics -->
+        <div class="beyond-academics">
+            <h3>Beyond Academics</h3>
+            <ul>
+                <li>✅ STEM education for innovation and tech literacy</li>
+                <li>✅ Creative Arts including music, visual arts, and drama</li>
+                <li>✅ Sports & Physical Education for teamwork and discipline</li>
+                <li>✅ Life Skills & Leadership Training for real-world readiness</li>
+            </ul>
+        </div>
+    </div>
+</section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Section -->
+     <section class="facilities-section">
+    <div class="container" id="facilities">
+        <h2 class="section-title">Our Academic Facilities</h2>
+        <p class="section-intro">
+            KHIS is equipped with state-of-the-art facilities designed to create an inspiring 
+            and safe learning environment. From world-class laboratories to modern sports 
+            arenas, every space is built to support student growth academically, physically, 
+            and socially.
+        </p>
+
+        <div class="facilities-grid">
+            <!-- Facility 1 -->
+            <div class="facility-card">
+                <img src="images/sciencelab.jpg" alt="Science Laboratory">
+                <h3>Science Laboratories</h3>
+                <p>
+                    Fully equipped Biology, Chemistry, and Physics labs where students 
+                    explore and experiment, bringing science to life.
+                </p>
+            </div>
+
+            <!-- Facility 2 -->
+            <div class="facility-card">
+                <img src="images/priscilla-du-preez-ggeZ9oyI-PE-unsplash.jpg" alt="School Library">
+                <h3>School Library</h3>
+                <p>
+                    A serene reading environment with a wide collection of books, 
+                    journals, and digital resources to inspire knowledge.
+                </p>
+            </div>
+
+            <!-- Facility 3 -->
+            <div class="facility-card">
+                <img src="images/complab.jpg" alt="ICT Laboratory">
+                <h3>ICT Laboratory</h3>
+                <p>
+                    Cutting-edge computers and internet access to build students’ 
+                    digital literacy and coding skills.
+                </p>
+            </div>
+
+            <!-- Facility 4 -->
+            <div class="facility-card">
+                <img src="images/cie-ptit-kI0wrjVajtQ-unsplash.jpg" alt="Sports Complex">
+                <h3>Sports Complex</h3>
+                <p>
+                    Modern indoor and outdoor sports facilities for football, basketball, 
+                    swimming, athletics, and more.
+                </p>
+            </div>
+
+            <!-- Facility 5 -->
+            <div class="facility-card">
+                <img src="images/laura-rivera-Coe0jLIcUHY-unsplash.jpg" alt="Music & Arts Studio">
+                <h3>Music & Arts Studio</h3>
+                <p>
+                    Creative spaces for music, drama, and visual arts to nurture talent 
+                    and artistic expression.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer
+      class="footer text-white pt-5 pb-3"
+      style="background-color: #002366"
+    >
+      <div class="container">
+        <div class="row">
+          <!-- Left -->
+          <div class="col-md-4 mb-4">
+            <div class="d-flex align-items-center">
+              <img
+                src="./images/rework.jpg"
+                alt="Logo"
+                style="height: 50px; margin-right: 10px"
+              />
+              <div class="text-white">
+                <h3 class="mb-0 fs-5 fs-md-4 fs-lg-3 fw-bold">
+                  Kraft Haven International Schools
+                </h3>
+              </div>
+            </div>
+            <br />
+            <p class="mt-2">
+              12 G.U Ake Road Off Igwuruta Road P.O.<br />
+              Box 2868 PH, Rivers State, Nigeria<br />
+              <br />
+              <a href="mailto:info@krafthavenschool.com" class="text-white"
+                >info@krafthavenschool.com</a
+              ><br />
+              +234(0)806 487 9999, 08150903576
+            </p>
+          </div>
+
+          <!-- Middle -->
+          <div class="col-md-4 mb-4">
+            <h5 class="fw-bold">Useful Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="./home.html" class="text-white">Home</a></li>
+              <li><a href="#" class="text-white">About Us</a></li>
+              <li><a href="#" class="text-white">Facilities</a></li>
+              <li><a href="#" class="text-white">Apply</a></li>
+              <li><a href="#" class="text-white">Admission</a></li>
+              <li><a href="#" class="text-white">Scholarships</a></li>
+            </ul>
+            <h6 class="fw-bold mt-4">Affiliations</h6>
+          </div>
+
+          <!-- Right -->
+          <div class="col-md-4">
+            <h5 class="fw-bold">Stay up to date with the latest news.</h5>
+            <form class="d-flex mb-3">
+              <input
+                type="email"
+                class="form-control me-2"
+                placeholder="Your email here"
+              />
+              <button class="btn btn-primary">Submit</button>
+            </form>
+            <p class="fw-bold">Powered By</p>
+            <img
+              src="./images/rework-removebg-preview.png"
+              alt="Educare Logo"
+              style="height: 40px"
+            />
+          </div>
+        </div>
+        <hr style="border-color: rgba(255, 255, 255, 0.2)" />
+        <div class="d-flex justify-content-between text-white-50">
+          <small>© 2025 Kraft Haven International School</small>
+          <div>
+            <a href="#" class="text-white-50 me-3">Contact us</a>
+            <a href="#" class="text-white-50">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+    <script>
+// Highlight current section in side nav
+document.addEventListener("DOMContentLoaded", function () {
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".side-nav a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 120;
+      const sectionHeight = section.clientHeight;
+      if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === "#" + current) {
+        link.classList.add("active");
+      }
+    });
+  });
+});
+</script>
+
+    <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

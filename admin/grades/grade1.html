@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grade 1 Results</title>
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css"/>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+    <style>
+      body {
+        background: #f8f9fa;
+      }
+      .topbar {
+        background: #0056b3;
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .results-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Topbar -->
+    <div class="topbar">
+      <h4><i class="fa-solid fa-graduation-cap"></i> Grade 1 - Full Results</h4>
+      <a href="./grades.html" class="btn btn-light btn-sm"><i class="fa fa-arrow-left"></i> Back to Grades</a>
+    </div>
+
+    <!-- Results Section -->
+    <div class="container mt-4">
+      <div class="results-card">
+        <h5 class="mb-3">Grade 1 Class Results</h5>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark">
+            <tr>
+              <th>Position</th>
+              <th>Student Name</th>
+              <th>Maths</th>
+              <th>English</th>
+              <th>Science</th>
+              <th>Social Studies</th>
+              <th>Average (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1st</td>
+              <td>Alice Johnson</td>
+              <td>98</td>
+              <td>94</td>
+              <td>93</td>
+              <td>95</td>
+              <td><strong>95</strong></td>
+            </tr>
+            <tr>
+              <td>2nd</td>
+              <td>Mark Brown</td>
+              <td>92</td>
+              <td>88</td>
+              <td>91</td>
+              <td>89</td>
+              <td><strong>90</strong></td>
+            </tr>
+            <tr>
+              <td>3rd</td>
+              <td>Sophia Lee</td>
+              <td>89</td>
+              <td>87</td>
+              <td>90</td>
+              <td>86</td>
+              <td><strong>88</strong></td>
+            </tr>
+            <tr>
+              <td>4th</td>
+              <td>Chris Evans</td>
+              <td>85</td>
+              <td>82</td>
+              <td>83</td>
+              <td>84</td>
+              <td><strong>84</strong></td>
+            </tr>
+            <tr>
+              <td>5th</td>
+              <td>Linda Park</td>
+              <td>80</td>
+              <td>79</td>
+              <td>81</td>
+              <td>78</td>
+              <td><strong>80</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="text-end">
+          <button class="btn btn-success btn-sm"><i class="fa fa-file-pdf"></i> Export to PDF</button>
+          <button class="btn btn-secondary btn-sm"><i class="fa fa-print"></i> Print</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

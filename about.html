@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About KHIS</title>
+  <link rel="stylesheet" href="home.css">
+  <!-- Font Awesome CDN -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+      scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Open Sans", sans-serif;
+        background-color: #f8f9fa;
+      }
+      .side-nav {
+        background: white;
+        border-radius: 5px;
+        padding: 1rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .side-nav a {
+        display: block;
+        padding: 0.5rem 0;
+        font-weight: 500;
+        color: #003366;
+        text-decoration: none;
+        border-bottom: 1px solid #eaeaea;
+      }
+      .side-nav a:hover {
+        color: #007bff;
+      }
+      .content img {
+        border-radius: 5px;
+        max-width: 100%;
+      }
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #003366;
+        margin-bottom: 1rem;
+      }
+      .achievement-card {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .achievement-btn {
+      background-color: #aeb8c2;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 10px 20px;
+    }
+    .achievement-btn:hover {
+      background-color: #003d80;
+    }
+    div.achievements {
+        font-family: "Open Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400; 
+        font-style: normal;
+        font-variation-settings: "wdth" 100;
+      }
+      div.school-policies {
+        font-family: "Open Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;   
+        font-style: normal;
+        font-variation-settings: "wdth" 100;
+      }
+      main {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      text-align: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+    textarea {
+      resize: vertical;
+    }
+    button {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0055aa;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      padding: 15px;
+      color: #555;
+    }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="./home.html">
+      <img src="./images/rework-removebg-preview.png" alt="Logo" style="height:50px; margin-right:10px;">
+      <div class="text-white">
+        <h1 class="mb-0 fs-5 fw-bold">Kraft Haven</h1>
+        <h3 class="mb-0 fs-6 fw-bold">International Schools</h3>
+      </div>
+    </a>
+
+    <!-- Mobile toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="./about.html">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./admissions.html">Admissions</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./academics.html">Academics</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="./login.html"><i class="fa-regular fa-user"></i> PORTAL</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="hero-image">
+      <img
+        src="./images/zachary-keimig-nxJgmZfLcJI-unsplash.jpg"
+        class="d-block w-100"
+        alt="Student"
+      />
+    </div>
+    <section class="container py-4">
+      <div class="row">
+        <!-- Side Navigation -->
+        <div class="col-md-3">
+          <div class="side-nav">
+            <a href="#welcome">Welcome From The Head Of School</a>
+            <a href="#vision">Vision And Mission</a>
+            <a href="#policies">Achievements & School Policies</a>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 content">
+          <div class=" section-title" style="color: #2a4d69;">ABOUT</div>
+          <h2>From The Founder/Managing Director</h2>
+          <div class="row mb-4" id="welcome">
+            <div class="col-md-5">
+              <img
+                src="./images/aiony-haust-3TLl_97HNJo-unsplash.jpg"
+                alt="Founder"
+              />
+            </div>
+            <div class="col-md-7">
+              <p>
+                It is my great pleasure to welcome you to
+                <strong>Kraft Haven International School (KHIS)</strong> — a
+                vibrant, forward-thinking, and nurturing learning community
+                where every child is inspired to reach their highest potential.
+                At KHIS, we believe education goes far beyond textbooks; it is a
+                journey of discovery, growth, and personal transformation. We
+                are a co-educational school that embraces diversity, encourages
+                curiosity, and fosters creativity. Our classrooms are dynamic
+                spaces where students are challenged to think critically,
+                express themselves confidently, and collaborate meaningfully
+                with their peers. This spirit of engagement is what truly opens
+                the minds and hearts of our students, teachers, parents, and
+                every member of our community. The success of KHIS is rooted in
+                our ability to create an environment that is both stimulating
+                and supportive. We recognize that education is a shared
+                responsibility — a collaborative process that brings together
+                students, teachers, administrators, parents, and the wider
+                community. We actively encourage community participation, for we
+                firmly believe it takes an entire village to raise and nurture a
+                child. When we work together with passion, commitment, and a
+                shared vision for excellence, KHIS becomes more than just a
+                school — it becomes a family dedicated to shaping tomorrow’s
+                leaders.
+              </p>
+              <p>
+                <strong
+                  >Yours sincerely,<br />Dr (Mrs.) Sarah Sokariba Akande
+                  CEO</strong
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Section -->
+     <section
+      class="row align-items-center"
+      style="margin: 40px; background-color: #f7f7f7"
+    >
+        <div class="container" id="vision">
+          <h2>Our Vision and Mission</h2>
+          <div class="mb-4">
+            <div class="defe">
+              <p>
+                Kraft Haven International School (KHIS) is located in Ojo,
+                Ibadan Local Government Area of Oyo State. Spanning over 30
+                acres of serene landscape, the school’s modern buildings and
+                tranquil surroundings create a privileged environment for study,
+                growth, and personal development. KHIS is a co-educational,
+                multi-cultural, and fully boarding institution, admitting
+                students both nationally and internationally. <br />
+                <br />Our facilities are designed to the highest standards —
+                providing comfortable living spaces, advanced learning
+                environments, and excellent recreational amenities. Recognized
+                for the strength of its academic programs, warm and nurturing
+                culture, and strong community spirit, KHIS has, over the years,
+                earned a reputation for delivering quality education while
+                offering students opportunities to develop holistically. <br />
+                <br />We are committed to knowing every student as an
+                individual, fostering teamwork, responsibility, and care for
+                others through strong leadership and governance. At the heart of
+                our ethos is the determination to equip students with the skills
+                to become critical thinkers and lifelong learners, following an
+                international, inquiry-based curriculum. With approximately 90%
+                of our students having a mother tongue other than English, we
+                embrace diversity and provide extensive support tailored to
+                individual needs. <br />
+                <br />Our well-qualified and stable staff are passionate about
+                teaching and committed to continuous professional growth. KHIS
+                boasts bright, spacious classrooms, interactive smart boards, a
+                dedicated library, an ICT suite, and multiple small-group work
+                areas. The school is frequently oversubscribed, with parents
+                often appealing for a place — a testament to the high demand for
+                our exceptional learning environment. Supported by an
+                experienced Governing Board, KHIS remains dedicated to providing
+                a safe, inspiring, and world-class education, preparing our
+                students to excel in academics, character, and life.
+              </p>
+              <br />
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <img
+                    src="./images/istockphoto-1410336912-612x612.jpg"
+                    alt="Vision"
+                    class="img-fluid rounded-3"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <h3>Our Vision</h3>
+                  <p>
+                    To be a world-class institution that nurtures compassionate,
+                    confident, and creative leaders who will positively impact
+                    their communities and the world.
+                  </p>
+                  <h3>Our Mission</h3>
+                  <p>
+                    At Kraft Haven International School, our vision is to create
+                    a nurturing and stimulating environment where every student
+                    can thrive academically, socially, and emotionally. We aim
+                    to foster a love for learning, encourage creativity, and
+                    develop critical thinking skills that will prepare our
+                    students for the challenges of the future.
+                  </p>
+                </div>
+              </div>
+              <br />
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <h3>Our Philiosophy</h3>
+                  <p>
+                    At Kraft Haven International School, we believe every child
+                    is unique, capable, and full of potential. We nurture
+                    curiosity, character, and compassion, inspiring students to
+                    think critically, communicate confidently, and act
+                    responsibly. Education at KHIS goes beyond academics — it’s
+                    a journey that shapes lifelong learners and compassionate
+                    leaders ready to make a positive difference in the world.
+                  </p>
+                </div>
+                <div class="col-md-6">
+                  <img
+                    src="./images/istockphoto-1488418404-612x612.jpg"
+                    alt="Vision"
+                    class="img-fluid rounded-3"
+                  />
+                </div>
+              </div>
+              <h3>Inclusive Statement</h3>
+              <p>
+                At Kraft Haven International School, inclusion is at the heart
+                of everything we do. We embrace students from all cultures,
+                backgrounds, and abilities, recognizing that diversity enriches
+                our community and strengthens learning for everyone. We are
+                committed to fostering a safe, respectful, and supportive
+                environment where every learner feels seen, valued, and
+                empowered to succeed. Through equitable access to resources,
+                personalized learning, and a strong sense of belonging, we
+                ensure that each student has the opportunity to reach their full
+                potential while contributing to a vibrant, global community.
+              </p>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- Third Section -->
+      <section
+      class="row align-items-center"
+      style="margin: 40px; background-color: #f7f7f7"
+    >
+   <div class="mb-4 content" id="policies">
+        <h2 style="color: #2a4d69; margin-top: 25px;">Achievements</h2>
+        <div class="mb-4">
+          <div class="achievements">
+            <p>
+              At Kraft Haven International School (KHIS), we take pride in
+              raising global achievers — students who excel academically,
+              think creatively, and lead with integrity. As a premier boarding
+              institution in Oyo State, we are committed to delivering a
+              holistic education that inspires learners to thrive in all areas
+              of life. Our outstanding performance in both national and
+              international competitions reflects our unwavering commitment to
+              excellence, innovation, and merit-based achievement. At KHIS,
+              students are given the opportunity to participate in prestigious
+              national and international competitions. Our dedicated
+              competition training programme is open to all students,
+              providing continuous mentorship and skill development from Year
+              7 through Year 12. This ensures that every learner has the
+              tools, confidence, and resilience to compete — and succeed — on
+              the global stage.
+            </p>
+          <div class="container">
+           <div class="achievement-card">
+             <button class="achievement-btn" data-bs-toggle="collapse" data-bs-target="#achievementList">
+               🎖 View KHIS Achievements
+             </button>
+             <div id="achievementList" class="collapse mt-3">
+               <ul>
+                 <li>🏆 National Mathematics Olympiad – Gold Medal (2024)</li>
+                 <li>🌍 International Robotics Challenge – 1st Place (2023)</li>
+                 <li>📚 Debate Championship – Regional Winner (2024)</li>
+                 <li>🎨 Art & Creativity Expo – Best School Award (2023)</li>
+                 <li>⚽ Inter-School Sports Meet – Overall Champion (2024)</li>
+                 <li>💻 Coding Hackathon – National Finalist (2024)</li>
+                 <li>🎼 National Music Festival – Choir Excellence Award (2023)</li>
+                 <li>🔬 Young Scientists Fair – Innovation Gold Prize (2024)</li>
+                 <li>📖 Literature & Poetry Slam – Best Creative Writing Team (2023)</li>
+                 <li>🚀 Junior Astronaut Space Camp – International Delegate (2024)</li>
+                 <li>🎭 Drama & Theatre Festival – Best Production Award (2023)</li>
+                 <li>🌱 Green Earth Sustainability Award – Environmental Impact (2024)</li>
+                 <li>🧮 Intercontinental Sudoku & Logic Games – Champion (2023)</li>
+                 <li>💬 Model United Nations – Best Delegate Award (2024)</li>
+                 <li>🥇 Inter-State Chess Championship – Gold Medalist (2023)</li>
+                 <li>🏅 Duke of Edinburgh International Award – Multiple Student Honorees (2024)</li>
+               </ul>
+             </div>
+            </div>
+          </div>
+          <div class="school-policies" style="padding: 20px; background: #f9f9f9; border-radius: 10px; line-height: 1.6; font-family: 'Open Sans', sans-serif;">
+  <h2 style="color: #2a4d69;">School Policies</h2>
+  <p>
+    At <strong>Kraft Haven International School (KHIS)</strong>, we maintain a strict zero-tolerance stance on all forms of indiscipline.
+    Our policy ensures that disciplinary measures are both corrective and reformative, serving as tools for self-realization and growth.
+    We expect all parents, students, and stakeholders to comply with our rules and regulations, as appropriate actions will be taken
+    against any student found guilty of misconduct, as determined by the school’s disciplinary committee.
+  </p>
+  
+  <h2 style="color: #2a4d69; margin-top: 25px;">Student Responsibilities</h2>
+  <p>
+    KHIS expects its students to uphold the highest standards of conduct. Students are responsible for attending classes regularly,
+    showing dedication to their studies, and conforming to school rules. Together with the administration and staff, students share
+    the responsibility of creating a positive, respectful, and effective learning environment.
+  </p>
+
+  <ul style="margin-top: 15px; padding-left: 20px;">
+    <li>Respect and protect the rights of teachers, fellow students, administrators, and all members of the school community.</li>
+    <li>Practice academic honesty at all times.</li>
+    <li>Express ideas and opinions respectfully without offending or slandering others.</li>
+    <li>Know, understand, and abide by all rules and regulations for student behavior.</li>
+    <li>Assist in investigations of disciplinary matters when required.</li>
+    <li>Follow the School Dress and Grooming Guidelines.</li>
+    <li>Support school staff in maintaining a safe learning environment.</li>
+    <li>Understand that all rules remain in effect unless officially waived or changed.</li>
+    <li>Comply with all applicable state and local laws.</li>
+    <li>Protect and care for school property.</li>
+    <li>Be punctual to all classes and school events.</li>
+    <li>Make up missed work promptly after an absence or suspension.</li>
+    <li>Complete all courses of study prescribed in the school curriculum.</li>
+    <li>Report information accurately and avoid using indecent or obscene language in school publications.</li>
+  </ul>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+    <footer
+      class="footer text-white pt-5 pb-3"
+      style="background-color: #002366"
+    >
+      <div class="container">
+        <div class="row">
+          <!-- Left -->
+          <div class="col-md-4 mb-4">
+            <div class="d-flex align-items-center">
+              <img
+                src="./images/rework.jpg"
+                alt="Logo"
+                style="height: 50px; margin-right: 10px"
+              />
+              <div class="text-white">
+                <h3 class="mb-0 fs-5 fs-md-4 fs-lg-3 fw-bold">
+                  Kraft Haven International Schools
+                </h3>
+              </div>
+            </div>
+            <br />
+            <p class="mt-2">
+              12 G.U Ake Road Off Igwuruta Road P.O.<br />
+              Box 2868 PH, Rivers State, Nigeria<br />
+              <br />
+              <a href="mailto:info@krafthavenschool.com" class="text-white"
+                >info@krafthavenschool.com</a
+              ><br />
+              +234(0)806 487 9999, 08150903576
+            </p>
+          </div>
+
+          <!-- Middle -->
+          <div class="col-md-4 mb-4">
+            <h5 class="fw-bold">Useful Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="./home.html" class="text-white">Home</a></li>
+              <li><a href="#" class="text-white">About Us</a></li>
+              <li><a href="#" class="text-white">Facilities</a></li>
+              <li><a href="#" class="text-white">Apply</a></li>
+              <li><a href="#" class="text-white">Admission</a></li>
+              <li><a href="#" class="text-white">Scholarships</a></li>
+            </ul>
+            <h6 class="fw-bold mt-4">Affiliations</h6>
+          </div>
+
+          <!-- Right -->
+          <div class="col-md-4">
+            <h5 class="fw-bold">Stay up to date with the latest news.</h5>
+            <form class="d-flex mb-3">
+              <input
+                type="email"
+                class="form-control me-2"
+                placeholder="Your email here"
+              />
+              <button class="btn btn-primary">Submit</button>
+            </form>
+            <p class="fw-bold">Powered By</p>
+            <img
+              src="./images/rework-removebg-preview.png"
+              alt="Educare Logo"
+              style="height: 40px"
+            />
+          </div>
+        </div>
+        <hr style="border-color: rgba(255, 255, 255, 0.2)" />
+        <div class="d-flex justify-content-between text-white-50">
+          <small>© 2025 Kraft Haven International School</small>
+          <div>
+            <a href="#" class="text-white-50 me-3">Contact us</a>
+            <a href="#" class="text-white-50">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

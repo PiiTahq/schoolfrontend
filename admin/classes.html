@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KHIS Admin - Classes</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0056b3, #ffffff);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .sidebar {
+      background-color: #102336;
+      min-height: 100vh;
+      color: white;
+      padding-top: 1rem;
+      transition: width 0.3s ease-in-out;
+    }
+    .sidebar h3 {
+      font-weight: 600;
+      color: #fff;
+      transition: opacity 0.3s ease;
+    }
+    .sidebar .nav-link {
+      color: #cfd8dc;
+      margin: 6px 0;
+      font-size: 0.95rem;
+      transition: 0.3s;
+      padding: 10px 15px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: #0055a5;
+      color: #fff;
+      border-radius: 5px;
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      min-width: 20px;
+      text-align: center;
+    }
+    .sidebar .dropdown-menu {
+      background-color: #0c1a27;
+      border: none;
+      padding-left: 15px;
+      margin-top: 5px;
+      border-radius: 5px;
+    }
+    .sidebar .dropdown-menu .dropdown-item {
+      color: #cfd8dc;
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      transition: background 0.2s;
+    }
+    .sidebar .dropdown-menu .dropdown-item:hover {
+      background-color: #0055a5;
+      color: #fff;
+    }
+    .sidebar.collapsed {
+      width: 70px;
+      position: fixed;
+      z-index: 1000;
+      height: 100vh;
+    }
+    .sidebar.collapsed h3,
+    .sidebar.collapsed .nav-link span {
+      display: none;
+    }
+    .sidebar.collapsed .nav-link {
+      justify-content: center;
+    }
+    .sidebar.collapsed .nav-link i {
+      margin: 0;
+    }
+    .toggle-btn {
+      cursor: pointer;
+      font-size: 1.2rem;
+      margin-right: 15px;
+    }
+    .topbar {
+      background: #f8f9fa;
+      border-bottom: 1px solid #ddd;
+    }
+    .table-responsive {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .table thead {
+      background-color: #0d6efd;
+      color: white;
+    }
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge-active {
+      background-color: #d1e7dd;
+      color: #0f5132;
+    }
+    .badge-inactive {
+      background-color: #f8d7da;
+      color: #842029;
+    }
+    .level-header {
+      font-weight: bold;
+      margin-top: 15px;
+      margin-bottom: 8px;
+      color: #495057;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 5px;
+    }
+    .content {
+      transition: margin-left 0.3s ease;
+    }
+    .content.shifted {
+      margin-left: 70px;
+    }
+    .student-count {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-left: 5px;
+    }
+    .class-table {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .class-row {
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .class-row:hover {
+      background-color: #f8f9fa;
+    }
+    .class-row.active {
+      background-color: #e9ecef;
+      font-weight: bold;
+    }
+    .action-btn {
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+        <div class="text-center mb-4">
+          <h3 class="mt-3">KHIS Admin</h3>
+        </div>
+        <ul class="nav flex-column px-2">
+          <li class="nav-item">
+            <a href="./dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./admissions.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Admissions</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle active"
+              data-bs-toggle="collapse"
+              href="#studentsMenu"
+            >
+              <i class="fa-solid fa-users"></i> <span>Manage Students</span>
+            </a>
+            <div class="collapse show" id="studentsMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./astudent.html"
+                    >Active Students</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./suspended.html"
+                    >Suspended Students</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terminateds.html"
+                    >Terminated Students</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Manage Teachers -->
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="collapse"
+              href="#teachersMenu"
+            >
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span>Manage Teachers</span>
+            </a>
+            <div class="collapse" id="teachersMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./pteach.html"
+                    >Pending Teachers</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./activeteach.html"
+                    >Active Teachers</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./susteat.html">On Leave</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terminated.html"
+                    >Terminated</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Academic Setup -->
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="collapse"
+              href="#academicMenu"
+            >
+              <i class="fa-solid fa-book-open"></i>
+              <span>Academic Setup</span>
+            </a>
+            <div class="collapse" id="academicMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./sessions.html"
+                    >Academic Sessions</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terms.html">Terms</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./classes.html">Classes</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./subjects.html">Subjects</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="./events.html" class="nav-link">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Add Events</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./grades.html" class="nav-link">
+              <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+            </a>
+          </li>
+          <li class="nav-item mt-3">
+            <a href="./logout.php" class="nav-link text-danger">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-10 content">
+        <!-- Topbar -->
+        <div
+          class="topbar p-4 d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center">
+            <span class="toggle-btn" id="toggleSidebar"
+              ><i class="fa-solid fa-bars"></i
+            ></span>
+            <h4 class="mb-0 ms-3">
+              <i class="fa-solid fa-chalkboard text-primary"></i> Classes
+            </h4>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <i class="fa-regular fa-bell"></i>
+            <span class="me-3">Welcome, <strong>Admin</strong></span>
+          </div>
+        </div>
+
+        <!-- Classes Table -->
+        <div class="container mt-4">
+          <div class="class-table">
+            <h5>School Classes</h5>
+            <p class="text-muted">Click on a class to view its students or manage class details.</p>
+            
+            <div class="table-responsive mt-4">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Class Name</th>
+                    <th>Class Teacher</th>
+                    <th>Students</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Nursery Level -->
+                  <tr class="level-header-row">
+                    <td colspan="6" class="level-header">Nursery</td>
+                  </tr>
+                  <tr class="class-row" data-class="nur1A">
+                    <td>Nursery</td>
+                    <td>Nur1A</td>
+                    <td>Mrs. Adebayo</td>
+                    <td>25 <span class="student-count">(12M, 13F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=nur1A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="nur1B">
+                    <td>Nursery</td>
+                    <td>Nur1B</td>
+                    <td>Mr. Johnson</td>
+                    <td>23 <span class="student-count">(11M, 12F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=nur1B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="nur2A">
+                    <td>Nursery</td>
+                    <td>Nur2A</td>
+                    <td>Miss Chinedu</td>
+                    <td>26 <span class="student-count">(14M, 12F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=nur2A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="nur2B">
+                    <td>Nursery</td>
+                    <td>Nur2B</td>
+                    <td>Mrs. Okoro</td>
+                    <td>26 <span class="student-count">(13M, 13F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=nur2B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="kgA">
+                    <td>Nursery</td>
+                    <td>KgA</td>
+                    <td>Mrs. Bello</td>
+                    <td>24 <span class="student-count">(11M, 13F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=kgA" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="kgB">
+                    <td>Nursery</td>
+                    <td>KgB</td>
+                    <td>Mr. Adeyemi</td>
+                    <td>22 <span class="student-count">(10M, 12F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=kgB" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  
+                  <!-- Primary Level -->
+                  <tr class="level-header-row">
+                    <td colspan="6" class="level-header">Primary</td>
+                  </tr>
+                  <tr class="class-row" data-class="pry1A">
+                    <td>Primary</td>
+                    <td>Pry1A</td>
+                    <td>Mrs. Okafor</td>
+                    <td>30 <span class="student-count">(16M, 14F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry1A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry1B">
+                    <td>Primary</td>
+                    <td>Pry1B</td>
+                    <td>Mr. Abdullahi</td>
+                    <td>28 <span class="student-count">(15M, 13F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry1B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry2A">
+                    <td>Primary</td>
+                    <td>Pry2A</td>
+                    <td>Miss Eze</td>
+                    <td>28 <span class="student-count">(14M, 14F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry2A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry2B">
+                    <td>Primary</td>
+                    <td>Pry2B</td>
+                    <td>Mrs. Adekunle</td>
+                    <td>27 <span class="student-count">(13M, 14F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry2B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry3A">
+                    <td>Primary</td>
+                    <td>Pry3A</td>
+                    <td>Mr. Chukwu</td>
+                    <td>30 <span class="student-count">(16M, 14F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry3A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry3B">
+                    <td>Primary</td>
+                    <td>Pry3B</td>
+                    <td>Mrs. Sani</td>
+                    <td>30 <span class="student-count">(15M, 15F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry3B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry4A">
+                    <td>Primary</td>
+                    <td>Pry4A</td>
+                    <td>Miss Ibrahim</td>
+                    <td>32 <span class="student-count">(17M, 15F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry4A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry4B">
+                    <td>Primary</td>
+                    <td>Pry4B</td>
+                    <td>Mr. Okonkwo</td>
+                    <td>30 <span class="student-count">(16M, 14F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry4B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry5A">
+                    <td>Primary</td>
+                    <td>Pry5A</td>
+                    <td>Mrs. Musa</td>
+                    <td>29 <span class="student-count">(14M, 15F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry5A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry5B">
+                    <td>Primary</td>
+                    <td>Pry5B</td>
+                    <td>Mr. Adeyinka</td>
+                    <td>29 <span class="student-count">(15M, 14F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry5B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry6A">
+                    <td>Primary</td>
+                    <td>Pry6A</td>
+                    <td>Mrs. Nwosu</td>
+                    <td>33 <span class="student-count">(18M, 15F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry6A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="pry6B">
+                    <td>Primary</td>
+                    <td>Pry6B</td>
+                    <td>Mr. Bala</td>
+                    <td>32 <span class="student-count">(17M, 15F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=pry6B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  
+                  <!-- Junior Secondary Level -->
+                  <tr class="level-header-row">
+                    <td colspan="6" class="level-header">Junior Secondary School</td>
+                  </tr>
+                  <tr class="class-row" data-class="jss1A">
+                    <td>JSS</td>
+                    <td>JSS1A</td>
+                    <td>Mr. Ogunleye</td>
+                    <td>35 <span class="student-count">(18M, 17F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=jss1A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="jss1B">
+                    <td>JSS</td>
+                    <td>JSS1B</td>
+                    <td>Mrs. Adewale</td>
+                    <td>35 <span class="student-count">(19M, 16F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=jss1B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="jss2A">
+                    <td>JSS</td>
+                    <td>JSS2A</td>
+                    <td>Miss Adebisi</td>
+                    <td>34 <span class="student-count">(17M, 17F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=jss2A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="jss2B">
+                    <td>JSS</td>
+                    <td>JSS2B</td>
+                    <td>Mr. Suleiman</td>
+                    <td>34 <span class="student-count">(18M, 16F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=jss2B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="jss3A">
+                    <td>JSS</td>
+                    <td>JSS3A</td>
+                    <td>Mrs. Okeke</td>
+                    <td>36 <span class="student-count">(19M, 17F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=jss3A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="jss3B">
+                    <td>JSS</td>
+                    <td>JSS3B</td>
+                    <td>Mr. Yusuf</td>
+                    <td>36 <span class="student-count">(20M, 16F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=jss3B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  
+                  <!-- Senior Secondary Level -->
+                  <tr class="level-header-row">
+                    <td colspan="6" class="level-header">Senior Secondary School</td>
+                  </tr>
+                  <tr class="class-row" data-class="sss1A">
+                    <td>SSS</td>
+                    <td>SSS1A</td>
+                    <td>Mr. Adeyemo</td>
+                    <td>38 <span class="student-count">(20M, 18F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=sss1A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="sss1B">
+                    <td>SSS</td>
+                    <td>SSS1B</td>
+                    <td>Mrs. Ojo</td>
+                    <td>37 <span class="student-count">(19M, 18F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=sss1B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="sss2A">
+                    <td>SSS</td>
+                    <td>SSS2A</td>
+                    <td>Miss Adeleke</td>
+                    <td>35 <span class="student-count">(18M, 17F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=sss2A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="sss2B">
+                    <td>SSS</td>
+                    <td>SSS2B</td>
+                    <td>Mr. Nnamdi</td>
+                    <td>35 <span class="student-count">(19M, 16F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=sss2B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="sss3A">
+                    <td>SSS</td>
+                    <td>SSS3A</td>
+                    <td>Mrs. Abubakar</td>
+                    <td>42 <span class="student-count">(22M, 20F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=sss3A" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="class-row" data-class="sss3B">
+                    <td>SSS</td>
+                    <td>SSS3B</td>
+                    <td>Mr. Chukwuma</td>
+                    <td>38 <span class="student-count">(20M, 18F)</span></td>
+                    <td><span class="status-badge badge-active">Active</span></td>
+                    <td>
+                      <a href="./astudent.html?class=sss3B" class="btn btn-sm btn-primary action-btn">
+                        <i class="fa-solid fa-eye"></i> View Students
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sidebar toggle
+    document
+        .getElementById("toggleSidebar")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("collapsed");
+        });
+
+    // Function to handle class row selection
+    document.querySelectorAll('.class-row').forEach(row => {
+      row.addEventListener('click', function() {
+        // Remove active class from all rows
+        document.querySelectorAll('.class-row').forEach(r => {
+          r.classList.remove('active');
+        });
+        
+        // Add active class to clicked row
+        this.classList.add('active');
+        
+        // Get the class ID
+        const classId = this.getAttribute('data-class');
+        console.log(`Selected class: ${classId}`);
+      });
+    });
+
+    // Initialize the page
+    document.addEventListener("DOMContentLoaded", function() {
+      // You can add any initialization code here if needed
+    });
+  </script>
+</body>
+</html>

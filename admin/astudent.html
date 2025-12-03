@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KHIS Admin - Active Students</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0056b3, #ffffff);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .sidebar {
+      background-color: #102336;
+      min-height: 100vh;
+      color: white;
+      padding-top: 1rem;
+      transition: width 0.3s ease-in-out;
+    }
+    .sidebar h3 {
+      font-weight: 600;
+      color: #fff;
+      transition: opacity 0.3s ease;
+    }
+    .sidebar .nav-link {
+      color: #cfd8dc;
+      margin: 6px 0;
+      font-size: 0.95rem;
+      transition: 0.3s;
+      padding: 10px 15px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: #0055a5;
+      color: #fff;
+      border-radius: 5px;
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      min-width: 20px;
+      text-align: center;
+    }
+    .sidebar .dropdown-menu {
+      background-color: #0c1a27;
+      border: none;
+      padding-left: 15px;
+      margin-top: 5px;
+      border-radius: 5px;
+    }
+    .sidebar .dropdown-menu .dropdown-item {
+      color: #cfd8dc;
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      transition: background 0.2s;
+    }
+    .sidebar .dropdown-menu .dropdown-item:hover {
+      background-color: #0055a5;
+      color: #fff;
+    }
+    .sidebar.collapsed {
+      width: 70px;
+      position: fixed;
+      z-index: 1000;
+      height: 100vh;
+    }
+    .sidebar.collapsed h3,
+    .sidebar.collapsed .nav-link span {
+      display: none;
+    }
+    .sidebar.collapsed .nav-link {
+      justify-content: center;
+    }
+    .sidebar.collapsed .nav-link i {
+      margin: 0;
+    }
+    .toggle-btn {
+      cursor: pointer;
+      font-size: 1.2rem;
+      margin-right: 15px;
+    }
+    .topbar {
+      background: #f8f9fa;
+      border-bottom: 1px solid #ddd;
+    }
+    .class-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .class-links a {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s;
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+    }
+    .class-links a:hover {
+      background-color: #e9ecef;
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .table-responsive {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .table thead {
+      background-color: #0d6efd;
+      color: white;
+    }
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge-active {
+      background-color: #d1e7dd;
+      color: #0f5132;
+    }
+    .badge-suspended {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+    .badge-expelled {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .badge-inactive {
+      background-color: #f8d7da;
+      color: #842029;
+    }
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #0d6efd;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .action-dropdown {
+      min-width: 180px;
+    }
+    .class-info-card {
+      border-left: 4px solid #0d6efd;
+    }
+    .gender-male {
+      color: #0d6efd;
+      font-weight: bold;
+    }
+    .gender-female {
+      color: #c2185b;
+      font-weight: bold;
+    }
+    .quick-stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      flex: 1;
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0d6efd;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    .level-header {
+      font-weight: bold;
+      margin-top: 15px;
+      margin-bottom: 8px;
+      color: #495057;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 5px;
+    }
+    .class-summary-table {
+      margin-top: 20px;
+    }
+    .class-summary-table th {
+      background-color: #0d6efd;
+      color: white;
+    }
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .class-item {
+      padding: 10px;
+      text-align: center;
+      border-radius: 6px;
+      background-color: #f8f9fa;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid #dee2e6;
+    }
+    .class-item:hover {
+      background-color: #e9ecef;
+      transform: translateY(-2px);
+    }
+    .class-item.active {
+      background-color: #0d6efd;
+      color: white;
+      font-weight: bold;
+    }
+    .auto-class-list {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4 rgba(0,0,0,0.1);
+    }
+    .content {
+      transition: margin-left 0.3s ease;
+    }
+    .content.shifted {
+      margin-left: 70px;
+    }
+    .student-count {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-left: 5px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+    }
+    .btn-suspend {
+      background-color: #ffc107;
+      border-color: #ffc107;
+      color: #000;
+    }
+    .btn-suspend:hover {
+      background-color: #e0a800;
+      border-color: #d39e00;
+      color: #000;
+    }
+    .btn-expel {
+      background-color: #dc3545;
+      border-color: #dc3545;
+      color: #fff;
+    }
+    .btn-expel:hover {
+      background-color: #c82333;
+      border-color: #bd2130;
+      color: #fff;
+    }
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+        <div class="text-center mb-4">
+          <h3 class="mt-3">KHIS Admin</h3>
+        </div>
+        <ul class="nav flex-column px-2">
+          <li class="nav-item">
+            <a href="./dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./admissions.html" class="nav-link">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Admissions</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle active"
+              data-bs-toggle="collapse"
+              href="#studentsMenu"
+            >
+              <i class="fa-solid fa-users"></i> <span>Manage Students</span>
+            </a>
+            <div class="collapse show" id="studentsMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item active" href="./astudent.html"
+                    >Active Students</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./suspended.html"
+                    >Suspended Students</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terminateds.html"
+                    >Terminated Students</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Manage Teachers -->
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="collapse"
+              href="#teachersMenu"
+            >
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span>Manage Teachers</span>
+            </a>
+            <div class="collapse" id="teachersMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./pteach.html"
+                    >Pending Teachers</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./activeteach.html"
+                    >Active Teachers</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./susteat.html">On Leave</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terminated.html"
+                    >Terminated</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Academic Setup -->
+          <li class="nav-item">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="collapse"
+              href="#academicMenu"
+            >
+              <i class="fa-solid fa-book-open"></i>
+              <span>Academic Setup</span>
+            </a>
+            <div class="collapse" id="academicMenu">
+              <ul class="dropdown-menu show position-static w-100">
+                <li>
+                  <a class="dropdown-item" href="./sessions.html"
+                    >Academic Sessions</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./terms.html">Terms</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./classes.html">Classes</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./subjects.html">Subjects</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="./events.html" class="nav-link">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Add Events</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./grades.html" class="nav-link">
+              <i class="fa-solid fa-file-alt"></i> <span>Grades</span>
+            </a>
+          </li>
+          <li class="nav-item mt-3">
+            <a href="./logout.php" class="nav-link text-danger">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-10 content">
+        <!-- Topbar -->
+        <div
+          class="topbar p-4 d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center">
+            <span class="toggle-btn" id="toggleSidebar"
+              ><i class="fa-solid fa-bars"></i
+            ></span>
+            <h4 class="mb-0 ms-3">
+              <i class="fa-solid fa-users-class text-primary"></i> Active Students
+            </h4>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <i class="fa-regular fa-bell"></i>
+            <span class="me-3">Welcome, <strong>Admin</strong></span>
+          </div>
+        </div>
+
+        <!-- Auto Class List -->
+        <div class="container mt-4">
+          <div class="auto-class-list">
+            <h5>Classes</h5>
+            <div class="class-grid">
+              <div class="level-header">Nursery</div>
+              <div class="class-item active" data-class="nur1A">Nur1A <span class="student-count">(25)</span></div>
+              <div class="class-item" data-class="nur1B">Nur1B <span class="student-count">(23)</span></div>
+              <div class="class-item" data-class="nur2A">Nur2A <span class="student-count">(26)</span></div>
+              <div class="class-item" data-class="nur2B">Nur2B <span class="student-count">(26)</span></div>
+              <div class="class-item" data-class="kgA">KgA <span class="student-count">(24)</span></div>
+              <div class="class-item" data-class="kgB">KgB <span class="student-count">(22)</span></div>
+              
+              <div class="level-header">Primary</div>
+              <div class="class-item" data-class="pry1A">Pry1A <span class="student-count">(30)</span></div>
+              <div class="class-item" data-class="pry1B">Pry1B <span class="student-count">(28)</span></div>
+              <div class="class-item" data-class="pry2A">Pry2A <span class="student-count">(28)</span></div>
+              <div class="class-item" data-class="pry2B">Pry2B <span class="student-count">(27)</span></div>
+              <div class="class-item" data-class="pry3A">Pry3A <span class="student-count">(30)</span></div>
+              <div class="class-item" data-class="pry3B">Pry3B <span class="student-count">(30)</span></div>
+              <div class="class-item" data-class="pry4A">Pry4A <span class="student-count">(32)</span></div>
+              <div class="class-item" data-class="pry4B">Pry4B <span class="student-count">(30)</span></div>
+              <div class="class-item" data-class="pry5A">Pry5A <span class="student-count">(29)</span></div>
+              <div class="class-item" data-class="pry5B">Pry5B <span class="student-count">(29)</span></div>
+              <div class="class-item" data-class="pry6A">Pry6A <span class="student-count">(33)</span></div>
+              <div class="class-item" data-class="pry6B">Pry6B <span class="student-count">(32)</span></div>
+              
+              <div class="level-header">Junior Secondary</div>
+              <div class="class-item" data-class="jss1A">JSS1A <span class="student-count">(35)</span></div>
+              <div class="class-item" data-class="jss1B">JSS1B <span class="student-count">(35)</span></div>
+              <div class="class-item" data-class="jss2A">JSS2A <span class="student-count">(34)</span></div>
+              <div class="class-item" data-class="jss2B">JSS2B <span class="student-count">(34)</span></div>
+              <div class="class-item" data-class="jss3A">JSS3A <span class="student-count">(36)</span></div>
+              <div class="class-item" data-class="jss3B">JSS3B <span class="student-count">(36)</span></div>
+              
+              <div class="level-header">Senior Secondary</div>
+              <div class="class-item" data-class="sss1A">SSS1A <span class="student-count">(38)</span></div>
+              <div class="class-item" data-class="sss1B">SSS1B <span class="student-count">(37)</span></div>
+              <div class="class-item" data-class="sss2A">SSS2A <span class="student-count">(35)</span></div>
+              <div class="class-item" data-class="sss2B">SSS2B <span class="student-count">(35)</span></div>
+              <div class="class-item" data-class="sss3A">SSS3A <span class="student-count">(42)</span></div>
+              <div class="class-item" data-class="sss3B">SSS3B <span class="student-count">(38)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Class Information -->
+        <div class="container mt-4" id="classInfo">
+          <div class="card class-info-card mb-4">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <h5 id="className">Nur1A - Nursery 1A</h5>
+                  <p class="mb-1"><strong>Class Teacher:</strong> <span id="classTeacher">Teacher Sarah Johnson</span></p>
+                  <p class="mb-1"><strong>Academic Session:</strong> 2023/2024</p>
+                  <p class="mb-0"><strong>Term:</strong> Third Term</p>
+                </div>
+                <div class="col-md-6">
+                  <div class="quick-stats">
+                    <div class="stat-card">
+                      <div class="stat-number" id="totalStudents">25</div>
+                      <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-number" id="maleStudents">12</div>
+                      <div class="stat-label">Male</div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-number" id="femaleStudents">13</div>
+                      <div class="stat-label">Female</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="container mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="mb-0">Student List</h5>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary">
+                <i class="fa-solid fa-download me-1"></i> Export
+              </button>
+              <button class="btn btn-primary">
+                <i class="fa-solid fa-plus me-1"></i> Add Student
+              </button>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-danger" id="bulkSuspendBtn">
+                <i class="fa-solid fa-ban me-1"></i> Bulk Suspend
+              </button>
+              <button class="btn btn-outline-dark" id="bulkExpelBtn">
+                <i class="fa-solid fa-user-slash me-1"></i> Bulk Expel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Students Table -->
+        <div class="container mt-4">
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+              <thead>
+                <tr>
+                  <th width="50">
+                    <input type="checkbox" id="selectAllStudents" class="form-check-input">
+                  </th>
+                  <th>#</th>
+                  <th>Student</th>
+                  <th>Admission No</th>
+                  <th>Gender</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr>
+                  <td>
+                    <input type="checkbox" class="form-check-input student-checkbox" data-student-id="1">
+                  </td>
+                  <td>1</td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="student-avatar">AA</div>
+                      <div>
+                        <strong>Adeola Ahmed</strong>
+                        <div class="text-muted small">adeola@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>KHIS/NUR/2023/001</td>
+                  <td><i class="fa-solid fa-mars gender-male"></i> Male</td>
+                  <td><span class="status-badge badge-active">Active</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                          <i class="fa-solid fa-eye me-1"></i> View
+                        </button>
+                        <ul class="dropdown-menu action-dropdown">
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-clock-rotate-left me-2"></i> Past Results</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-2"></i> Current Results</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-receipt me-2"></i> Fee Payments</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user-pen me-2"></i> Edit Profile</a></li>
+                        </ul>
+                      </div>
+                      <button class="btn btn-sm btn-suspend" data-student-id="1" data-student-name="Adeola Ahmed">
+                        <i class="fa-solid fa-ban"></i> Suspend
+                      </button>
+                      <button class="btn btn-sm btn-expel" data-student-id="1" data-student-name="Adeola Ahmed">
+                        <i class="fa-solid fa-user-slash"></i> Expel
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="checkbox" class="form-check-input student-checkbox" data-student-id="2">
+                  </td>
+                  <td>2</td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="student-avatar" style="background-color: #c2185b;">BJ</div>
+                      <div>
+                        <strong>Bimpe Johnson</strong>
+                        <div class="text-muted small">bimpe@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>KHIS/NUR/2023/002</td>
+                  <td><i class="fa-solid fa-venus gender-female"></i> Female</td>
+                  <td><span class="status-badge badge-active">Active</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                          <i class="fa-solid fa-eye me-1"></i> View
+                        </button>
+                        <ul class="dropdown-menu action-dropdown">
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-clock-rotate-left me-2"></i> Past Results</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-2"></i> Current Results</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-receipt me-2"></i> Fee Payments</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user-pen me-2"></i> Edit Profile</a></li>
+                        </ul>
+                      </div>
+                      <button class="btn btn-sm btn-suspend" data-student-id="2" data-student-name="Bimpe Johnson">
+                        <i class="fa-solid fa-ban"></i> Suspend
+                      </button>
+                      <button class="btn btn-sm btn-expel" data-student-id="2" data-student-name="Bimpe Johnson">
+                        <i class="fa-solid fa-user-slash"></i> Expel
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input type="checkbox" class="form-check-input student-checkbox" data-student-id="3">
+                  </td>
+                  <td>3</td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="student-avatar">CO</div>
+                      <div>
+                        <strong>Chinedu Okoro</strong>
+                        <div class="text-muted small">chinedu@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>KHIS/NUR/2023/003</td>
+                  <td><i class="fa-solid fa-mars gender-male"></i> Male</td>
+                  <td><span class="status-badge badge-active">Active</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                          <i class="fa-solid fa-eye me-1"></i> View
+                        </button>
+                        <ul class="dropdown-menu action-dropdown">
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-clock-rotate-left me-2"></i> Past Results</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-2"></i> Current Results</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-receipt me-2"></i> Fee Payments</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user-pen me-2"></i> Edit Profile</a></li>
+                        </ul>
+                      </div>
+                      <button class="btn btn-sm btn-suspend" data-student-id="3" data-student-name="Chinedu Okoro">
+                        <i class="fa-solid fa-ban"></i> Suspend
+                      </button>
+                      <button class="btn btn-sm btn-expel" data-student-id="3" data-student-name="Chinedu Okoro">
+                        <i class="fa-solid fa-user-slash"></i> Expel
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Student pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container for Notifications -->
+  <div class="toast-container">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <i class="fa-solid fa-circle-check text-success me-2"></i>
+        <strong class="me-auto">Success</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastMessage">
+        Operation completed successfully.
+      </div>
+    </div>
+  </div>
+   
+  <!-- Authorization Modal -->
+  <div class="modal fade" id="authorizationModal" tabindex="-1" aria-labelledby="authorizationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="authorizationModalLabel">Authorization Required</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="authorizationForm">
+            <div class="mb-3">
+              <label for="reason" class="form-label">Reason</label>
+              <textarea class="form-control" id="reason" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="authorizedBy" class="form-label">Authorized By</label>
+              <input type="text" class="form-control" id="authorizedBy" required>
+            </div>
+            <div class="mb-3">
+              <label for="authorizerRole" class="form-label">Role/Position</label>
+              <input type="text" class="form-control" id="authorizerRole" required>
+            </div>
+            <div class="mb-3">
+              <label for="effectiveDate" class="form-label">Effective Date</label>
+              <input type="date" class="form-control" id="effectiveDate" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="submitAuthorizationBtn">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmationModalLabel">Confirm Action</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="confirmationModalBody">
+          Are you sure you want to perform this action?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirmActionBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sample data for different classes
+    const classData = {
+      "nur1A": {
+        name: "Nur1A",
+        fullName: "Nursery 1A",
+        teacher: "Teacher Sarah Johnson",
+        total: 25,
+        male: 12,
+        female: 13,
+        students: [
+          { id: 1, name: "Adeola Ahmed", admission: "KHIS/NUR/2023/001", gender: "male", email: "adeola@example.com", status: "active" },
+          { id: 2, name: "Bimpe Johnson", admission: "KHIS/NUR/2023/002", gender: "female", email: "bimpe@example.com", status: "active" },
+          { id: 3, name: "Chinedu Okoro", admission: "KHIS/NUR/2023/003", gender: "male", email: "chinedu@example.com", status: "active" }
+        ]
+      },
+      "nur1B": {
+        name: "Nur1B",
+        fullName: "Nursery 1B",
+        teacher: "Teacher Michael Brown",
+        total: 23,
+        male: 11,
+        female: 12,
+        students: [
+          { id: 1, name: "Fumni Alabi", admission: "KHIS/NUR/2023/006", gender: "female", email: "fumni@example.com", status: "active" },
+          { id: 2, name: "Gabriel Okonkwo", admission: "KHIS/NUR/2023/007", gender: "male", email: "gabriel@example.com", status: "active" }
+        ]
+      }
+    };
+
+    // Initialize toast
+    const toastEl = document.getElementById('liveToast');
+    const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+    
+    // Function to show toast message
+    function showToast(message) {
+      document.getElementById('toastMessage').textContent = message;
+      toast.show();
+    }
+
+    // Variables to store current action details
+    let currentAction = null;
+    let currentStudentId = null;
+    let currentStudentName = null;
+    let isBulkAction = false;
+    let selectedStudents = [];
+
+    // Sidebar toggle
+    document.getElementById("toggleSidebar").addEventListener("click", function () {
+      const sidebar = document.getElementById("sidebar");
+      const content = document.querySelector(".content");
+      
+      sidebar.classList.toggle("collapsed");
+      content.classList.toggle("shifted");
+    });
+
+    // Function to update class information
+    function updateClassInfo(classKey) {
+      const classInfo = classData[classKey];
+      
+      if (!classInfo) {
+        document.getElementById("className").textContent = "Class not found";
+        document.getElementById("classTeacher").textContent = "-";
+        document.getElementById("totalStudents").textContent = "0";
+        document.getElementById("maleStudents").textContent = "0";
+        document.getElementById("femaleStudents").textContent = "0";
+        
+        const tableBody = document.getElementById("studentsTableBody");
+        tableBody.innerHTML = `<tr><td colspan="7" class="text-center">Class data not available</td></tr>`;
+        return;
+      }
+      
+      // Update class info section
+      document.getElementById("className").textContent = `${classInfo.name} - ${classInfo.fullName}`;
+      document.getElementById("classTeacher").textContent = classInfo.teacher;
+      document.getElementById("totalStudents").textContent = classInfo.total;
+      document.getElementById("maleStudents").textContent = classInfo.male;
+      document.getElementById("femaleStudents").textContent = classInfo.female;
+      
+      // Update students table
+      const tableBody = document.getElementById("studentsTableBody");
+      tableBody.innerHTML = "";
+      
+      classInfo.students.forEach((student, index) => {
+        const row = document.createElement("tr");
+        row.setAttribute("data-student-id", student.id);
+        
+        const genderIcon = student.gender === "male" ? 
+          '<i class="fa-solid fa-mars gender-male"></i> Male' : 
+          '<i class="fa-solid fa-venus gender-female"></i> Female';
+          
+        const avatarStyle = student.gender === "male" ? "" : 'style="background-color: #c2185b;"';
+        
+        // Determine status badge class based on student status
+        let statusBadgeClass = "badge-active";
+        if (student.status === "suspended") statusBadgeClass = "badge-suspended";
+        if (student.status === "expelled") statusBadgeClass = "badge-expelled";
+        
+        row.innerHTML = `
+          <td>
+            <input type="checkbox" class="form-check-input student-checkbox" data-student-id="${student.id}">
+          </td>
+          <td>${index + 1}</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="student-avatar" ${avatarStyle}>${student.name.split(' ').map(n => n[0]).join('')}</div>
+              <div>
+                <strong>${student.name}</strong>
+                <div class="text-muted small">${student.email}</div>
+              </div>
+            </div>
+          </td>
+          <td>${student.admission}</td>
+          <td>${genderIcon}</td>
+          <td><span class="status-badge ${statusBadgeClass}">${student.status.charAt(0).toUpperCase() + student.status.slice(1)}</span></td>
+          <td>
+            <div class="action-buttons">
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                  <i class="fa-solid fa-eye me-1"></i> View
+                </button>
+                <ul class="dropdown-menu action-dropdown">
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-clock-rotate-left me-2"></i> Past Results</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-2"></i> Current Results</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-receipt me-2"></i> Fee Payments</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user-pen me-2"></i> Edit Profile</a></li>
+                </ul>
+              </div>
+              <button class="btn btn-sm btn-suspend" data-student-id="${student.id}" data-student-name="${student.name}">
+                <i class="fa-solid fa-ban"></i> Suspend
+              </button>
+              <button class="btn btn-sm btn-expel" data-student-id="${student.id}" data-student-name="${student.name}">
+                <i class="fa-solid fa-user-slash"></i> Expel
+              </button>
+            </div>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+      
+      // Add event listeners to new buttons
+      attachButtonListeners();
+      attachDropdownListeners();
+    }
+
+    // Function to handle class selection
+    function setupClassSelection() {
+      const classItems = document.querySelectorAll(".class-item");
+      
+      classItems.forEach(item => {
+        item.addEventListener("click", function() {
+          // Remove active class from all items
+          classItems.forEach(i => i.classList.remove("active"));
+          
+          // Add active class to clicked item
+          this.classList.add("active");
+          
+          // Update class information
+          const classKey = this.getAttribute("data-class");
+          updateClassInfo(classKey);
+        });
+      });
+    }
+
+    // Function to handle suspend/expel actions
+    function handleStudentAction(action, studentId, studentName) {
+      currentAction = action;
+      currentStudentId = studentId;
+      currentStudentName = studentName;
+      isBulkAction = false;
+      
+      const confirmationModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+      const modalBody = document.getElementById('confirmationModalBody');
+      
+      if (action === 'suspend') {
+        modalBody.innerHTML = `Are you sure you want to suspend <strong>${studentName}</strong>?<br>
+                              <span class="text-warning"><i class="fa-solid fa-exclamation-triangle"></i> This action will restrict the student's access to school activities.</span>`;
+      } else if (action === 'expel') {
+        modalBody.innerHTML = `Are you sure you want to expel <strong>${studentName}</strong>?<br>
+                              <span class="text-danger"><i class="fa-solid fa-exclamation-circle"></i> This action is permanent and cannot be undone.</span>`;
+      }
+      
+      // Set up confirmation button to show authorization modal
+      document.getElementById('confirmActionBtn').onclick = function() {
+        confirmationModal.hide();
+        showAuthorizationModal();
+      };
+      
+      confirmationModal.show();
+    }
+
+    // Function to handle bulk actions
+    function handleBulkAction(action) {
+      currentAction = action;
+      isBulkAction = true;
+      selectedStudents = Array.from(document.querySelectorAll('.student-checkbox:checked'))
+        .map(checkbox => ({
+          id: checkbox.getAttribute('data-student-id'),
+          name: checkbox.getAttribute('data-student-name')
+        }));
+      
+      if (selectedStudents.length === 0) {
+        showToast('Please select at least one student.');
+        return;
+      }
+      
+      const confirmationModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+      const modalBody = document.getElementById('confirmationModalBody');
+      
+      if (action === 'bulk-suspend') {
+        modalBody.innerHTML = `Are you sure you want to suspend ${selectedStudents.length} selected student(s)?<br>
+                              <span class="text-warning"><i class="fa-solid fa-exclamation-triangle"></i> This action will restrict the students' access to school activities.</span>`;
+      } else if (action === 'bulk-expel') {
+        modalBody.innerHTML = `Are you sure you want to expel ${selectedStudents.length} selected student(s)?<br>
+                              <span class="text-danger"><i class="fa-solid fa-exclamation-circle"></i> This action is permanent and cannot be undone.</span>`;
+      }
+      
+      // Set up confirmation button to show authorization modal
+      document.getElementById('confirmActionBtn').onclick = function() {
+        confirmationModal.hide();
+        showAuthorizationModal();
+      };
+      
+      confirmationModal.show();
+    }
+
+    // Function to show authorization modal
+    function showAuthorizationModal() {
+      const authorizationModal = new bootstrap.Modal(document.getElementById('authorizationModal'));
+      const modalTitle = document.getElementById('authorizationModalLabel');
+      
+      // Set modal title based on action
+      if (currentAction === 'suspend' || currentAction === 'bulk-suspend') {
+        modalTitle.textContent = 'Suspend Student' + (isBulkAction ? 's' : '');
+      } else if (currentAction === 'expel' || currentAction === 'bulk-expel') {
+        modalTitle.textContent = 'Expel Student' + (isBulkAction ? 's' : '');
+      }
+      
+      // Clear form
+      document.getElementById('authorizationForm').reset();
+      
+      // Set today's date as default for effective date
+      document.getElementById('effectiveDate').valueAsDate = new Date();
+      
+      authorizationModal.show();
+    }
+
+    // Function to process the authorization form
+    function processAuthorization() {
+      const reason = document.getElementById('reason').value;
+      const authorizedBy = document.getElementById('authorizedBy').value;
+      const authorizerRole = document.getElementById('authorizerRole').value;
+      const effectiveDate = document.getElementById('effectiveDate').value;
+      
+      if (!reason || !authorizedBy || !authorizerRole || !effectiveDate) {
+        showToast('Please fill all authorization fields.');
+        return;
+      }
+      
+      // Process the action based on currentAction
+      if (isBulkAction) {
+        // Process bulk action
+        const activeClass = document.querySelector('.class-item.active').getAttribute('data-class');
+        const checkboxes = document.querySelectorAll('.student-checkbox:checked');
+        
+        checkboxes.forEach(checkbox => {
+          const studentId = checkbox.getAttribute('data-student-id');
+          const student = classData[activeClass].students.find(s => s.id == studentId);
+          if (student) {
+            student.status = currentAction === 'bulk-suspend' ? 'suspended' : 'expelled';
+            // Store authorization details with student
+            student.sanctionDetails = {
+              reason,
+              authorizedBy,
+              authorizerRole,
+              effectiveDate,
+              actionDate: new Date().toISOString().split('T')[0]
+            };
+          }
+        });
+        
+        updateClassInfo(activeClass);
+        showToast(`${selectedStudents.length} student(s) have been ${currentAction === 'bulk-suspend' ? 'suspended' : 'expelled'} successfully.`);
+      } else {
+        // Process individual action
+        const activeClass = document.querySelector('.class-item.active').getAttribute('data-class');
+        const student = classData[activeClass].students.find(s => s.id == currentStudentId);
+        if (student) {
+          student.status = currentAction === 'suspend' ? 'suspended' : 'expelled';
+          // Store authorization details with student
+          student.sanctionDetails = {
+            reason,
+            authorizedBy,
+            authorizerRole,
+            effectiveDate,
+            actionDate: new Date().toISOString().split('T')[0]
+          };
+          
+          updateClassInfo(activeClass);
+          showToast(`${currentStudentName} has been ${currentAction === 'suspend' ? 'suspended' : 'expelled'} successfully.`);
+        }
+      }
+      
+      // Hide the authorization modal
+      const authorizationModal = bootstrap.Modal.getInstance(document.getElementById('authorizationModal'));
+      authorizationModal.hide();
+    }
+
+    // Function to attach event listeners to action buttons
+    function attachButtonListeners() {
+      // Suspend buttons
+      document.querySelectorAll('.btn-suspend').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const studentId = this.getAttribute('data-student-id');
+          const studentName = this.getAttribute('data-student-name');
+          handleStudentAction('suspend', studentId, studentName);
+        });
+      });
+      
+      // Expel buttons
+      document.querySelectorAll('.btn-expel').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const studentId = this.getAttribute('data-student-id');
+          const studentName = this.getAttribute('data-student-name');
+          handleStudentAction('expel', studentId, studentName);
+        });
+      });
+    }
+
+     // Function to handle bulk actions
+    function setupBulkActions() {
+      // Select all checkbox
+      document.getElementById('selectAllStudents').addEventListener('change', function() {
+        const checkboxes = document.querySelectorAll('.student-checkbox');
+        checkboxes.forEach(checkbox => {
+          checkbox.checked = this.checked;
+        });
+      });
+      
+      // Bulk suspend button
+      document.getElementById('bulkSuspendBtn').addEventListener('click', function() {
+        handleBulkAction('bulk-suspend');
+      });
+      
+      // Bulk expel button
+      document.getElementById('bulkExpelBtn').addEventListener('click', function() {
+        handleBulkAction('bulk-expel');
+      });
+    }
+
+
+    // Function to attach event listeners to dropdown items
+    function attachDropdownListeners() {
+      document.querySelectorAll('.dropdown-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          const studentId = this.closest('tr').getAttribute('data-student-id');
+          
+          if (this.querySelector('.fa-clock-rotate-left')) {
+            viewStudentRecords(studentId, 'past-results');
+          } else if (this.querySelector('.fa-chart-line')) {
+            viewStudentRecords(studentId, 'current-results');
+          } else if (this.querySelector('.fa-receipt')) {
+            viewStudentRecords(studentId, 'fee-payments');
+          }
+        });
+      });
+    }
+
+    // Function to handle viewing student records
+    function viewStudentRecords(studentId, recordType) {
+      const recordTitles = {
+        'past-results': 'Past Academic Results',
+        'current-results': 'Current Term Results',
+        'fee-payments': 'Fee Payment History'
+      };
+      
+      alert(`Loading ${recordTitles[recordType]} for student ID: ${studentId}`);
+    }
+
+    // Function to get URL parameters
+    function getUrlParameter(name) {
+      name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+      const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+      const results = regex.exec(location.search);
+      return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+
+     // Function to handle bulk actions
+    function setupBulkActions() {
+      // Select all checkbox
+      document.getElementById('selectAllStudents').addEventListener('change', function() {
+        const checkboxes = document.querySelectorAll('.student-checkbox');
+        checkboxes.forEach(checkbox => {
+          checkbox.checked = this.checked;
+        });
+      });
+      
+      // Bulk suspend button
+      document.getElementById('bulkSuspendBtn').addEventListener('click', function() {
+        handleBulkAction('bulk-suspend');
+      });
+      
+      // Bulk expel button
+      document.getElementById('bulkExpelBtn').addEventListener('click', function() {
+        handleBulkAction('bulk-expel');
+      });
+    }

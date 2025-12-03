@@ -1,0 +1,155 @@
+body {
+  font-family: Poppins, sans-serif;
+}
+/* Navbar */
+.navbar.bg-primary {
+  background-color:  #0d2970 !important;
+}
+
+.navbar {
+  /* background-color: #0d2970; */
+  font-family: 'Poppins', sans-serif;
+  display: flex ;
+}
+.navbar-brand h2 {
+  font-size: 1.25rem; /* small screens */
+}
+
+.navbar-brand h4 {
+  font-size: 0.9rem; /* small screens */
+}
+
+@media (min-width: 768px) {
+  .navbar-brand h2 {
+    font-size: 1.5rem; /* medium and up */
+  }
+  .navbar-brand h4 {
+    font-size: 1.1rem; /* medium and up */
+  }
+}
+/* .navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 500;
+}
+.navbar-nav .nav-link:hover {
+  text-decoration: underline;
+} */
+.navbar .nav-link {
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: #fcfbfa;
+  transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #f5f3ef !important;
+  transform: scale(1.05);
+}
+
+.navbar .nav-link:hover::after {
+  width: 100%;
+}
+/* Hero Section */
+.carousel-item {
+  position: relative; /* Needed for positioning */
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;       /* Center vertically */
+  left: 50%;      /* Center horizontally */
+  transform: translate(-50%, -50%); /* Adjust to true center */
+  text-align: center; /* Center text inside */
+  background: rgba(255, 255, 255, 0.8); /* Slight background for readability */
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 500px;
+}
+
+.hero-text img {
+  max-width: 200px; /* Keep logo size reasonable */
+  margin-bottom: 15px;
+}
+
+.hero-btn {
+  background-color: #ff4c00;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: none;
+}
+.hero-btn:hover {
+  background-color: #e54300;
+}
+/* Section Title */
+.section-title {
+  font-family: 'Merriweather', sans-serif;
+  font-style: italic;
+  text-align: center;
+  margin: 40px 0 20px;
+}
+.section-title h2 {
+  font-style: italic;
+  font-weight: 500;
+}
+.section-title .line {
+  width: 60px;
+  height: 2px;
+  background-color: #00bfff;
+  margin: 10px auto;
+}
+.section-title .container {
+  font-family: 'Merriweather', sans-serif;
+  font-style: italic;
+}
+/* body {
+  font-family: 'Segoe UI', sans-serif;
+} */
+.blog-section {
+  padding: 60px 15px;
+}
+.blog-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.event-section {
+  background-color: #002366;
+  color: white;
+  padding: 60px 15px;
+}
+.event-card {
+  background: white;
+  color: black;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.event-date {
+  background-color: #1f4ede;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  margin: -40px auto 10px;
+  padding-top: 12px;
+}
+div.kjd {
+        font-family: "Open Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400; /* You can change to 300, 500, 700 etc. */
+        font-style: normal;
+        font-variation-settings: "wdth" 100;
+      }
